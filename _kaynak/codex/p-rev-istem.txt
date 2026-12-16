@@ -1,0 +1,8 @@
+A 3:2 landscape (1536x1024) picture for a children's board-game app.
+Two round wooden Reversi discs side by side, exactly the same size, each about 600 pixels wide.
+Left: painted charcoal black (#332C2A), matte, with soft dry-brush strokes and a slightly lighter thin rim.
+Right: painted warm ivory (#FFF0D8), matte, with soft dry-brush strokes and a slightly darker thin rim.
+The faces of both discs are flat and plain, without rings, symbols or letters.
+Style: exactly the hand-painted gouache storybook look of the game pieces in Image 1: matte paint, soft visible brush strokes, gentle painted shading from a light at the upper left. Nothing is glossy: no shine, no white highlight spots, no plastic, no varnish, no photographic render.
+Seen from straight above (top view), so that each round piece is a perfect circle.
+The background is one flat, pure magenta (#FF00FF) without any texture. No cast shadows on the background, no text, no border, no other objects. The pieces do not touch each other or the picture edges.

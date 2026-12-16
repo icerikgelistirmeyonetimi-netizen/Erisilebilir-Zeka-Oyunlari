@@ -1,0 +1,8 @@
+A 3:2 landscape (1536x1024) picture for a children's board-game app.
+Two painted wooden game pieces side by side, each about 600 pixels wide.
+Left: a chunky letter X cut from wood with softly rounded ends, painted deep leaf green (#3B6A35), with slightly darker green along its lower right edges so that it looks a little thick.
+Right: a chunky ring (the letter O) cut from wood, painted brick terracotta (#A9432A), with a slightly darker edge at the lower right; the hole in its middle shows the flat magenta background.
+Faint wood grain and dry-brush streaks are visible through the paint of both.
+Style: exactly the hand-painted gouache storybook look of the game pieces in Image 1: matte paint, soft visible brush strokes, gentle painted shading from a light at the upper left. Nothing is glossy: no shine, no white highlight spots, no plastic, no varnish, no photographic render.
+Seen from straight above (top view), so that each round piece is a perfect circle.
+The background is one flat, pure magenta (#FF00FF) without any texture. No cast shadows on the background, no text, no border, no other objects. The pieces do not touch each other or the picture edges.

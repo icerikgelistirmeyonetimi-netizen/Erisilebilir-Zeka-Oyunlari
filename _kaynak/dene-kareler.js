@@ -1,0 +1,8 @@
+// Her kare, sayfadaki yerinde ve 2,4 kat büyük: node dene-kareler.js kiz|erkek
+process.env.ZO_FILE='_kaynak/dene-kahraman.html';process.env.ZO_FLAGS='--enable-unsafe-swiftshader --use-angle=swiftshader';
+const fs=require('fs'),path=require('path');const {launch}=require('../_denetim/cdp.js');
+(async()=>{const p=await launch(9487);try{await p.viewport(1585,992);await p.goto('');console.log(await p.eval('window.hazir'));const ad=process.argv[2];
+const L=ad==='kiz'?['din','d1','al','al2','t1','c0u','c0r0','c0','c0r2','g1','ara','g2','zafer','gL','gR']:['bek','b1','b2','c1','n1','c0','a1','a2','c2','w1','ara','w2','zafer','zL','zR'];
+const r=await p.eval(`(()=>{const k=H.kisi[${ad==='kiz'?0:1}];H.tuval.style.width='2287px';H.tuval.style.height='850px';H.boyutla();const L=${JSON.stringify(L)},W=${ad==='kiz'?800:960},HH=700;const S=document.createElement('canvas');S.width=5*460;S.height=3*Math.round(460*HH/W);const g=S.getContext('2d');H.tas.forEach((t,i)=>{H.yigina(t,i%3)});H.kisi[1].tutulan=null;g.fillStyle='#162932';g.fillRect(0,0,S.width,S.height);
+L.forEach((q,i)=>{k.kare=q;const t=H.tas[${ad==='kiz'?2:5}];const u=${"H.constructor.uc?1:0"};t.yer=/^(al|al2|t1|c0u|c0r0|c0|c0r2|bek|b1|b2|c1|n1|a1|a2|c2)$/.test(q)?'el':null;if(t.yer===null)H.yigina(t,2);H.ciz();const h=Math.round(460*HH/W);g.drawImage(H.tuval,${ad==='kiz'?180:900},${ad==='kiz'?110:110},W,HH,(i%5)*460,Math.floor(i/5)*h,456,h-4);g.fillStyle='#fff';g.font='16px sans-serif';g.fillText(q,(i%5)*460+6,Math.floor(i/5)*h+18);});return S.toDataURL('image/png').split(',')[1];})()`);
+fs.writeFileSync(path.join(__dirname,'ref','k-'+ad+'.png'),Buffer.from(r,'base64'));console.log(p.consoleErrors().join('\n'));}finally{await p.close();}})().catch(e=>{console.error(e);process.exit(1)});

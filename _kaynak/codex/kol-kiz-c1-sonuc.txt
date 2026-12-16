@@ -1,0 +1,3 @@
+Created [kol-kiz-c1.png](./kol-kiz-c1.png) using the built-in image generator. Verified the 1536×1024 dimensions and successful copy. No other files were created in your folder.
+
+The arm is isolated and the disc removed. Exact pixel preservation and uniform #FF00FF are unverified.

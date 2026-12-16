@@ -1,0 +1,3 @@
+Created and saved [sahne.png](./sahne.png) at 1536 × 1024 using the built-in image generator. No other workspace files were created.
+
+The background has slight tonal variation, so an exact uniform `#162932` match is not guaranteed.

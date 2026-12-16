@@ -1,0 +1,5 @@
+Created and saved [kol-kiz-c0.png](./kol-kiz-c0.png) using the built-in image generator.
+
+Verified the PNG is 1536 × 1024. The arm is isolated and the disc removed. Exact pixel preservation and uniform #FF00FF were not verified.
+
+No code or other workspace files were created.

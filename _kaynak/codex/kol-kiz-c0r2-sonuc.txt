@@ -1,0 +1,3 @@
+Saved [kol-kiz-c0r2.png](./kol-kiz-c0r2.png) at 1536×1024 using the built-in image generator. No other files were created in the folder.
+
+The arm is isolated and the disc removed. The generated background has slight color variations from exact `#FF00FF`, and pixel-perfect preservation of the original arm isn't guaranteed.

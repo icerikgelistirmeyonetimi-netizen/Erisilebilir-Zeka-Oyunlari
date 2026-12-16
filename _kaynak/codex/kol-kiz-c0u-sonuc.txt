@@ -1,0 +1,3 @@
+Created one image using the built-in image generator and saved it as [kol-kiz-c0u.png](./kol-kiz-c0u.png).
+
+The arm is isolated on magenta. Exact pixel-level preservation and background color are unverified. No code or additional workspace files were created.

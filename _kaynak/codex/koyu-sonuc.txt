@@ -1,0 +1,1 @@
+Created [koyu.png](./koyu.png) using the built-in image generator and resized it to **1024×1024**. Verified the PNG dimensions. No other files were added to your folder.

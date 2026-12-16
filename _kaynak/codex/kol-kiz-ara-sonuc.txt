@@ -1,0 +1,3 @@
+Created one image using the built-in image generator and saved it as [kol-kiz-ara.png](./kol-kiz-ara.png).
+
+Verified the 1536×1024 dimensions. Exact pixel preservation and uniform `#FF00FF` cannot be guaranteed. No code or additional workspace files were created.

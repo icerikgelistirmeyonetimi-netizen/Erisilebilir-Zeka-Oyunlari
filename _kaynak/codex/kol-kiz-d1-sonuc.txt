@@ -1,0 +1,3 @@
+Saved [kol-kiz-d1.png](./kol-kiz-d1.png) at 1536×1024 using the built-in image generator.
+
+The arm is isolated, but its painted details differ slightly from the original, and the magenta background is not uniformly `#FF00FF`. No code or additional files were created in the folder.

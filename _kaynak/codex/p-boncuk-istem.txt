@@ -1,0 +1,7 @@
+A 3:2 landscape (1536x1024) picture for a children's board-game app.
+Three round wooden beads in one row, exactly the same size, each about 400 pixels wide, painted as simple matte balls like the mangala stones in Image 1.
+From left to right: dusty blue (#5F8296), olive green (#8A9148), grey sage green (#5F7C71).
+Each has a soft darker shade at its lower right and faint wood grain through the paint.
+Style: exactly the hand-painted gouache storybook look of the game pieces in Image 1: matte paint, soft visible brush strokes, gentle painted shading from a light at the upper left. Nothing is glossy: no shine, no white highlight spots, no plastic, no varnish, no photographic render.
+Seen from straight above (top view), so that each round piece is a perfect circle.
+The background is one flat, pure magenta (#FF00FF) without any texture. No cast shadows on the background, no text, no border, no other objects. The pieces do not touch each other or the picture edges.

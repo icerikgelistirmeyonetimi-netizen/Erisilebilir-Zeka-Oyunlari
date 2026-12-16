@@ -1,0 +1,3 @@
+Saved [kol-erkek-b2.png](./kol-erkek-b2.png) at 1536×1024 using the built-in image generator. Only the requested PNG was copied.
+
+The arm is isolated, though the sleeve texture and fingertips differ slightly from the original. Exact `#00FF00` uniformity is unverified.

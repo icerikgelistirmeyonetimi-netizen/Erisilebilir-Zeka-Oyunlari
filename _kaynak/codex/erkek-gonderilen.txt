@@ -1,0 +1,10 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as erkek.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+Make an edited version of Image 1 that shows ONLY THE BOY. Format 3:2 landscape (1536x1024).
+Keep the boy at exactly the same position, same size, same drawing: curly hair, face, expression, ear, neck, sweater collar, and his arm on the RIGHT side of the picture with its hand. Do not move, turn, zoom or redraw him.
+Changes:
+- Remove the girl, the plant, both chairs, the table and the game board.
+- Remove completely his arm on the LEFT side of the picture (its whole sleeve from the shoulder down, the cuff and the hand). Where it was, paint the plain side of his sweater: the smooth shoulder curve flows into the straight side of his torso. It looks like a cut-out puppet whose one arm is a separate piece.
+- His sweater torso continues downwards behind the remaining arm and ends in a clean horizontal edge at about 80 percent of the picture height.
+The background is one flat solid pure green, exactly #00FF00, with clean edges, no shadow.

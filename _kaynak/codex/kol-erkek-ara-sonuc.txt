@@ -1,0 +1,3 @@
+Created one image using the built-in image tool and copied it to [kol-erkek-ara.png](./kol-erkek-ara.png) at 1536×1024.
+
+The arm is isolated, but the generated artwork has slight differences from the original, and the green background is not uniformly exact `#00FF00`.

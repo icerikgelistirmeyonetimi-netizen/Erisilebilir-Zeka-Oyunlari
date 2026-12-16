@@ -1,0 +1,3 @@
+Created [t-cerceve2.png](./t-cerceve2.png) using the built-in image generator and your reference image.
+
+Verified **1024 × 1024 PNG** with a pure magenta background. Resized the generated image to match your specifications. No other files were created in the folder.

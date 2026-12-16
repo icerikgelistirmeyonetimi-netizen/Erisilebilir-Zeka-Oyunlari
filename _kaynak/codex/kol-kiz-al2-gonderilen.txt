@@ -1,0 +1,7 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as kol-kiz-al2.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+Make an edited version of Image 1. Same format 3:2 landscape (1536x1024).
+Keep ONLY ONE THING: the girl's arm on the LEFT side of the picture - the whole green sleeve from the rounded shoulder down, the ribbed cuff and the hand. This arm stays at exactly the same position, in the same size, the same drawing and the same colours. Do not move, turn, zoom or redraw it.
+Remove everything else completely: head, hair, face, neck, collar, the body of the sweater, the other arm with its hand, and the small round wooden disc in the hand. Everywhere around the arm there is only the flat solid background colour, exactly #FF00FF.
+The arm is a clean cut-out: crisp painted edges all around, also along the side where the body was. The shoulder end of the sleeve is a smooth rounded edge. No shadow, no glow, no leftover pieces. The hand keeps its exact pose but holds nothing: finger parts that were hidden by the disc are completed naturally, the gap between thumb and fingers shows the background colour.

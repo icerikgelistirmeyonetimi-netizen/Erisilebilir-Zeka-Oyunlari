@@ -1,0 +1,2 @@
+process.env.ZO_FLAGS='--enable-unsafe-swiftshader --use-angle=swiftshader';const {launch,sleep}=require('../_denetim/cdp.js');
+(async()=>{const p=await launch(9790);try{await p.viewport(1366,768);await p.goto('');await sleep(4000);console.log(p.events.filter(e=>/consoleAPI|exception|entryAdded/.test(e.method)).map(e=>JSON.stringify(e.params).slice(0,900)).join('\n'));console.log(await p.eval("document.querySelectorAll('.canli').length+' '+document.getElementById('btn-hareket').hidden+' '+(window.zoSalon&&zoSalon.kah&&zoSalon.kah.durum)"));}finally{await p.close();}})();

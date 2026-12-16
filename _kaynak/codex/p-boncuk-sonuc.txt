@@ -1,0 +1,3 @@
+Generated one 1536×1024 image using the built-in image generator and your original reference.
+
+Saved as [p-boncuk.png](./p-boncuk.png). No other workspace files were created.

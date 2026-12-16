@@ -1,0 +1,1 @@
+Saved [yz-sen-bak.png](./yz-sen-bak.png) at 1024×1024. Both pupils look left and slightly down. I used the built-in image generator and verified that every pixel outside the eye regions matches the original.

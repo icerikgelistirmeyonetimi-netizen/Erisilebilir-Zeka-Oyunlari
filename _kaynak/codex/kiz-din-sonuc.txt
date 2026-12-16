@@ -1,0 +1,3 @@
+Created and verified [kiz-din.png](./kiz-din.png) at 1536 × 1024 using the built-in image generator.
+
+The missing arm is restored using Image 2 as reference. Minor color and texture differences remain from Image 1. No code or other workspace files were created.

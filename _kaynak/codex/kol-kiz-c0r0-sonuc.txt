@@ -1,0 +1,5 @@
+Created one image using the built-in image generator and saved it as [kol-kiz-c0r0.png](./kol-kiz-c0r0.png) at 1536 × 1024.
+
+The arm is isolated and the disc removed. The generated background is close to `#FF00FF`, but pixel checks found slight color variations. The sleeve also differs slightly from the original.
+
+No code or additional workspace files were created.

@@ -1,0 +1,7 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as yuz-sen.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A square (1024x1024) portrait picture for a player card in a children's board-game app, in exactly the same hand-painted gouache storybook style as the two children in Image 1: same soft brush texture, same simple friendly face drawing, same warm colours.
+It shows ONE new child of about ten, head and shoulders, facing the viewer with a small closed-mouth smile and looking straight ahead. The child is not one of the two children of Image 1 and could be a girl or a boy: chin-length tousled chestnut hair, light brown skin, plain mustard-yellow knitted sweater with a round collar.
+The head is large and centred: the top of the hair is close to the top edge and the shoulders run out of the picture at the bottom, so the face stays readable when the picture is shown very small (50 pixels).
+The background is one calm, flat painted colour, muted teal green around #8DB3A4, with light brush texture only. No frame, no border, no rounded corners, no other objects, no text.

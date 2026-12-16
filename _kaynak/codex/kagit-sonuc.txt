@@ -1,0 +1,3 @@
+Created [kagit.png](./kagit.png) using the built-in image generator and resized it to exactly **1024 × 1024**.
+
+Verified the PNG dimensions and low-contrast tile edges. No code or additional workspace files were created.

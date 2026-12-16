@@ -1,0 +1,5 @@
+Created one 1536 × 1024 image using the built-in image generator and saved it as [erkek-kol.png](./erkek-kol.png).
+
+All four parts are separate. The generated green background is approximately `#04F902`, slightly different from the requested `#00FF00`.
+
+No code or other workspace files were created.

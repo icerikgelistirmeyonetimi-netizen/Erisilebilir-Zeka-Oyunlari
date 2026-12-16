@@ -1,0 +1,8 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as sev-bil-1a.png. Do not write code or any other files.
+The images attached to this message are Image 1, Image 2, in this order.
+
+A square (1024x1024) picture for the end-of-game window of a children's board-game app.
+It shows the friendly toy robot of Image 1: cream wooden monitor-shaped head, navy screen face with mint-green eyes and mouth, honey-wood sides, antenna with a terracotta ball, cream body, which has just won a board game by a little and is quietly pleased: a small gentle curved smile, two round eyes, one hand held up at chest height in a small friendly wave, the other arm relaxed at the side.
+Style: exactly the hand-painted matte gouache storybook look of Image 1, the same character design, the same colours and the same brush texture. Nothing is glossy: no shine, no metal reflections, no photographic render.
+The character is shown from the waist up, facing the viewer, centred, and fills about 85 percent of the picture height; the whole head, both arms and both hands are inside the picture with a little space around them.
+The background is one calm, flat painted colour, deep navy-teal (#24424F), with light brush texture only. No frame, no border, no rounded corners, no confetti, no sparkles, no motion lines, no text, no numbers.

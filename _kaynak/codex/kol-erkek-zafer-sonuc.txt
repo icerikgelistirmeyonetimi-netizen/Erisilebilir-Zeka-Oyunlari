@@ -1,0 +1,3 @@
+Created and copied [kol-erkek-zafer.png](./kol-erkek-zafer.png) using the built-in image generator. Verified the 1536 × 1024 dimensions.
+
+The arm is isolated, but the generated colors and green background differ slightly from the exact requested values. No code or additional workspace files were created.

@@ -1,0 +1,5 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as ahsap.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A seamless, tileable square texture (1024x1024) of light honey-coloured maple wood, painted like the wooden game boards in Image 1: soft gouache, fine horizontal grain, warm colour around #DDA766, with gentle lighter and darker streaks.
+The wood fills the whole picture edge to edge, seen straight from above and evenly lit. No knots, no plank joints, no border, no shadow, no objects, no text.

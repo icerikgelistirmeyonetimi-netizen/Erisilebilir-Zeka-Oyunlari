@@ -1,0 +1,6 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as simgeler.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+Three separate painted motifs side by side in one row, each centred in its own third of the picture, all the same height, with wide empty space between them. Format 3:2 landscape (1536x1024).
+From left to right, painted exactly like on the wooden tiles in Image 1: (1) the green leaf, (2) the red mushroom with cream dots and cream stem, (3) the coral flower with a yellow centre, green stem and two leaves.
+Seen straight from the front, no perspective. Soft gouache with fine paper grain. Only the motifs: no wooden tiles, no shadow, no border, no text. The background is one flat solid pure magenta, exactly #FF00FF, with clean edges around the motifs.

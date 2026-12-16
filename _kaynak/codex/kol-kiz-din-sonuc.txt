@@ -1,0 +1,3 @@
+Created and copied [kol-kiz-din.png](./kol-kiz-din.png) at 1536×1024 using the built-in image generator. No other workspace files were created.
+
+The arm is isolated in place, but the generated background has slight colour variations from exact `#FF00FF`, and the drawing is not pixel-identical to the original.

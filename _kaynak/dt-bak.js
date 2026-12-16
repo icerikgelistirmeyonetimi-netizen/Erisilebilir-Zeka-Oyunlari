@@ -1,0 +1,3 @@
+process.env.ZO_FILE='_kaynak/dene-sayfa.html';process.env.ZO_FLAGS='--enable-unsafe-swiftshader';const fs=require('fs');const S=require('../_denetim/states');const {launch,sleep}=require('../_denetim/cdp.js');
+(async()=>{const p=await launch(9378);try{await S.prepare(p);for(const t of ['dark','light']){await p.viewport(1366,768,false);await S.prefs(p,{theme:t});await p.goto('');await S.open(p,'dokuztas');await S.bulmaca(p);
+const r=await p.eval(`JSON.stringify([...document.querySelectorAll('.dt-pt.can')].slice(0,3).map(b=>{const q=b.firstElementChild.getBoundingClientRect();return [q.left,q.top,q.width];}))`);fs.writeFileSync('ref/dt-'+t+'.png',await p.shot());console.log(t,r);}}finally{await p.close();}})().catch(e=>{console.error(e);process.exit(1)});

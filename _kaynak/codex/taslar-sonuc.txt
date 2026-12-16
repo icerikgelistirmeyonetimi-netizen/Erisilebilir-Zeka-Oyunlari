@@ -1,0 +1,3 @@
+Generated one image and copied it to [taslar.png](./taslar.png) (1536 × 1024). No other files were created in the folder.
+
+The background is visually magenta, but verification showed slight deviations from exact `#FF00FF`. The generated PNG was copied unchanged.

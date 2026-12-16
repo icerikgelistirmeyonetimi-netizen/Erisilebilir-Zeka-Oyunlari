@@ -1,0 +1,2 @@
+A seamless, tileable square texture (1024x1024) of a green painted game-board surface like the one in Image 1: matte deep green around #2F5A3D, soft gouache brush strokes and fine paper grain, very gentle tone changes.
+The surface fills the whole picture edge to edge, seen straight from above and evenly lit. No grid lines, no border, no shadow, no objects, no text.

@@ -1,0 +1,3 @@
+Created and saved [t-mangala.png](./t-mangala.png) at 1536 × 1024 using the built-in image generator and your reference.
+
+The magenta background has slight color variations from pure `#FF00FF`. No code or additional project files were created.

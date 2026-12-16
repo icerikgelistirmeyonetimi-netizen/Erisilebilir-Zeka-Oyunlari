@@ -1,0 +1,4 @@
+// Bilgisayara karşı oyun ekranları: node ai-ekran.js renk en boy onek
+if(process.env.ZO_TEST)process.env.ZO_FILE='_kaynak/dene-sayfa.html';const fs=require('fs'),path=require('path');process.env.ZO_FLAGS='--enable-unsafe-swiftshader --use-angle=swiftshader';const {launch,sleep}=require('../_denetim/cdp.js');
+(async()=>{const [renk,w,h,ad]=process.argv.slice(2);const p=await launch(9600+Math.floor(Math.random()*90));try{await p.viewport(+w,+h,+w<700);await p.goto('');await p.eval(`localStorage.clear();localStorage.setItem('zo-theme','${renk}')`);
+for(const id of ['xox','mangala','dama','hafiza','reversi','dokuztas']){await p.goto(id);await sleep(400);await p.eval(`document.querySelector('#intro-start').click()`);await sleep(600);fs.writeFileSync(path.join(__dirname,'ref',ad+'-'+id+'.png'),await p.shot(null));}console.log(p.consoleErrors().join('\n'));}finally{await p.close();}})().catch(e=>{console.error(e);process.exit(1)});

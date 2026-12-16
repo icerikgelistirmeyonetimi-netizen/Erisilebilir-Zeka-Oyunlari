@@ -1,0 +1,3 @@
+Created [kol-erkek-bek.png](./kol-erkek-bek.png) using the built-in image generator and verified its 1536×1024 dimensions.
+
+The arm is isolated and the disc removed. The background varies slightly from exact `#00FF00`, and the shoulder edge is more pointed than requested.

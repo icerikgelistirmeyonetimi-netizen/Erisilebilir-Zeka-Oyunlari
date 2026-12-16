@@ -1,0 +1,1 @@
+Saved [yz-sen-sas.png](./yz-sen-sas.png) at 1024×1024 using the built-in image generator. Verified that pixels outside the edited facial regions remain unchanged. No other files were created in the folder.

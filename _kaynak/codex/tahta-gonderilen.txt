@@ -1,0 +1,7 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as tahta.png. Do not write code or any other files.
+The images attached to this message are Image 1, Image 2, in this order.
+
+One empty wooden three-in-a-row game board, painted exactly like the light wooden board lying on the table in Image 1 (soft gouache, fine paper grain, light maple wood, dark engraved lines), but seen from a lower camera, so it looks wide and shallow like the board in Image 2: the top surface is about 4 times wider than it is high on the picture.
+The board is symmetrical, seen straight from the front: the front edge is horizontal and wider, the back edge is horizontal and narrower, left and right edges slant evenly inwards. The front side shows the wooden thickness.
+Engraved lines: one outer rectangle, one middle vertical line, one middle horizontal line, so there are exactly 9 crossing points in 3 rows and 3 columns. The board is completely empty: no pieces.
+The board is centred and fills about 85 percent of the picture width. Format 3:2 landscape. The background is one flat solid pure magenta, exactly #FF00FF, no shadow.

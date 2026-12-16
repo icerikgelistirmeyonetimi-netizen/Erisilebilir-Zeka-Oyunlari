@@ -1,0 +1,72 @@
+{
+ "tas-koy": [
+  {
+   "sure": 0.263,
+   "lufs": -23.1,
+   "tepe_db": -6.4,
+   "tepe_an": 0.025
+  },
+  {
+   "sure": 0.366,
+   "lufs": -26.2,
+   "tepe_db": -7.8,
+   "tepe_an": 0.043
+  }
+ ],
+ "tas-kaydir": [
+  {
+   "sure": 0.6,
+   "lufs": -36.9,
+   "tepe_db": -24.1,
+   "tepe_an": 0.228
+  },
+  {
+   "sure": 0.577,
+   "lufs": -37.4,
+   "tepe_db": -22.8,
+   "tepe_an": 0.276
+  }
+ ],
+ "tas-al": [
+  {
+   "sure": 0.464,
+   "lufs": -26.0,
+   "tepe_db": -3.3,
+   "tepe_an": 0.151
+  },
+  {
+   "sure": 0.478,
+   "lufs": -23.8,
+   "tepe_db": -5.9,
+   "tepe_an": 0.105
+  }
+ ],
+ "bilye": [
+  {
+   "sure": 0.302,
+   "lufs": -27.7,
+   "tepe_db": -7.2,
+   "tepe_an": 0.008
+  },
+  {
+   "sure": 0.45,
+   "lufs": -31.8,
+   "tepe_db": -9.2,
+   "tepe_an": 0.03
+  }
+ ],
+ "bilye-cok": [
+  {
+   "sure": 0.787,
+   "lufs": -38.6,
+   "tepe_db": -17.3,
+   "tepe_an": 0.125
+  },
+  {
+   "sure": 0.802,
+   "lufs": -39.4,
+   "tepe_db": -17.5,
+   "tepe_an": 0.202
+  }
+ ]
+}

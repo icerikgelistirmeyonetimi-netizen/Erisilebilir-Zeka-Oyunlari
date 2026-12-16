@@ -1,0 +1,3 @@
+Created and copied [simgeler.png](./simgeler.png) at 1536 × 1024 using the built-in image generator. No code or additional workspace files were created.
+
+The background is visually magenta but varies slightly from exact `#FF00FF`. The motif heights also differ slightly.

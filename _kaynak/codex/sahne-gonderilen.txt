@@ -1,0 +1,14 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as sahne.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+Redraw Image 1 as one clean, high-resolution picture. Format 3:2 landscape (1536x1024).
+It is the same children's-book illustration: the same girl (dark brown ponytail, green scrunchie, green sweater) on the left and the same boy (dark curly hair, terracotta sweater) on the right, at the same wooden table, same chairs, same plant. Keep the same faces, proportions, colours and the same soft gouache painting with fine paper grain.
+
+Differences from Image 1:
+- Remove every interface element: no lines, no icons, no text, no panels. The table is complete: its whole front edge and both ends are visible.
+- The background is one flat solid colour, exactly #162932, with no gradient and no shadow on it.
+- Nothing touches the picture border; leave a small margin on all sides, ponytail and leaves included.
+- The girl keeps her cheek on one hand; her other arm lies relaxed on the table, hand flat, left of the board.
+- The boy does NOT hold a piece: both his forearms rest relaxed on the table, one hand on each side in front of him, right of the board.
+- Between them lies one flat light wooden game board in the same perspective as in Image 1, completely empty, no pieces on it. Its engraved lines form a simple 2 by 2 grid: one outer square, one middle vertical line and one middle horizontal line, so there are exactly 9 crossing points (3 rows of 3).
+- Both children look down at the board and smile gently.

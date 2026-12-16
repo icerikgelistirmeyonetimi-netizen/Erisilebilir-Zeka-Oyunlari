@@ -1,0 +1,3 @@
+Created and saved [kiz-kol.png](./kiz-kol.png) using the built-in image generator. Verified the image is 1536 × 1024 with four separate arm pieces.
+
+The magenta background has slight color variations from exact `#FF00FF`. I preserved the generated PNG unchanged, as requested. No other files were created in the folder.

@@ -1,0 +1,6 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as sev-bil-3b.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+Make an edited version of Image 1. It is the next frame of the same animation: same square format (1024x1024), same character, same colours, brush texture and background. The head, the hair, the neck, the body and the clothes stay in exactly the same place, at exactly the same size.
+Change ONLY this: both arms swing down and outwards into a wide open V: the open hands are now at the height of the screen, further from the head but still completely inside the picture; the antenna bends to the other (left) side; the laughing mouth and the happy eyes stay.
+Everything else is unchanged. No motion lines, no sparkles, no confetti, no text, no border.

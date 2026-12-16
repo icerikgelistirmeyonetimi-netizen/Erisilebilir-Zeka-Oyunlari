@@ -1,0 +1,5 @@
+A square (1024x1024) picture for the end-of-game window of a children's board-game app.
+Two round wooden game discs standing side by side and leaning against each other in balance, the same size: the left one pale maple wood, the right one dark walnut wood; below them two small green leaves. It tells children that the game ended in a draw and that both played equally well.
+Style: exactly the hand-painted gouache storybook look of Image 1: matte paint, soft visible brush strokes, warm colours. Nothing is glossy: no shine, no white highlight spots, no metal reflections, no gradients, no photographic render.
+The object is centred and fills about 80 percent of the picture height.
+The background is one calm, flat painted colour, deep navy-teal (#24424F), with light brush texture only. No frame, no border, no rounded corners, no confetti, no text, no numbers, no letters.

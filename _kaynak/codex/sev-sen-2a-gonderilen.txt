@@ -1,0 +1,8 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as sev-sen-2a.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A square (1024x1024) picture for the end-of-game window of a children's board-game app.
+It shows the child of Image 1: chin-length tousled chestnut hair, light brown skin with freckles, mustard-yellow knitted sweater, who has just won a board game and is clearly happy: a big open smile with teeth, bright open eyes looking at the viewer with round pupils exactly in the middle of the eye whites, one fist raised beside the head in a cheerful victory gesture, the other arm bent with a fist in front of the chest.
+Style: exactly the hand-painted matte gouache storybook look of Image 1, the same character design, the same colours and the same brush texture. Nothing is glossy: no shine, no metal reflections, no photographic render.
+The character is shown from the waist up, facing the viewer, centred, and fills about 85 percent of the picture height; the whole head, both arms and both hands are inside the picture with a little space around them.
+The background is one calm, flat painted colour, deep navy-teal (#24424F), with light brush texture only. No frame, no border, no rounded corners, no confetti, no sparkles, no motion lines, no text, no numbers.

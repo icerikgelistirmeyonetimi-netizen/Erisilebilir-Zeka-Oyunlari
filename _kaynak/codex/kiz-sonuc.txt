@@ -1,0 +1,3 @@
+Created one image using the built-in image generator and saved it as [kiz.png](./kiz.png) at 1536×1024.
+
+The background has slight variations from exact `#FF00FF`. The generated PNG was copied unchanged, as requested.

@@ -1,0 +1,3 @@
+Saved [yz-bil-bak.png](./yz-bil-bak.png) at 1024×1024.
+
+I used the built-in image generator, then aligned the original eyes and smile exactly 60 pixels left and 25 pixels down. Verified that all pixels outside the facial area remain unchanged. No other workspace files were created.

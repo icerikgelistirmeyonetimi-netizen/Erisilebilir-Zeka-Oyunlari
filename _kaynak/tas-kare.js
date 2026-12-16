@@ -1,0 +1,9 @@
+// 3B taşların hareketini adım adım çizer: node tas-kare.js oyun "hazırlık tıklamaları;ölçülen tıklama" ad [adım] (ZO_TEST=1: deneme dosyası)
+if(process.env.ZO_TEST)process.env.ZO_FILE='_kaynak/dene-sayfa.html';process.env.ZO_FLAGS='--enable-unsafe-swiftshader';
+const fs=require('fs'),path=require('path');const {launch,sleep}=require('../_denetim/cdp.js');const SEC={reversi:'.rv-cell',dama:'.dm-cell',dokuztas:'.dt-pt'};
+(async()=>{const [id,tik,ad,ar,renk]=process.argv.slice(2);const p=await launch(9450+Math.floor(Math.random()*40));
+try{await p.viewport(1366,768);await p.goto('');await p.eval(`localStorage.clear();localStorage.setItem('zo-theme','${renk||'dark'}');localStorage.setItem('zo-settings-${id}',JSON.stringify({mode:'2p',starter:'0',difficulty:'easy',speed:'400',extra:{}}));`);await p.goto(id);await sleep(900);await p.eval(`document.querySelector('#intro-start').click()`);await sleep(600);for(let i=0;i<80&&!(await p.eval('zo3b.etkin()&&!!zo3b.tahta.kareler'));i++)await sleep(200);await sleep(300);
+await p.eval(`window.T=zo3b.tahta;T.basla=function(){};window.son=()=>{while(T.it)T.kare(16);T.ciz();};window.bas=k=>document.querySelectorAll('#board-app ${SEC[id]}')[k].click();`);
+const [h,o]=tik.split(';');for(const k of h.split(',').filter(Boolean))await p.eval(`bas(${k});son()`);for(const k of o.split(','))await p.eval(`bas(${k})`);const K=[];
+for(let i=0;i<12;i++){K.push((await p.shot(null)).toString('base64'));await p.eval(`for(let i=0;i<${ar||5};i++)if(T.it)T.kare(16);T.ciz()`);}
+fs.writeFileSync(path.join(__dirname,'ref',ad+'.json'),JSON.stringify(K));console.log(p.consoleErrors().join('\n'),await p.eval('JSON.stringify([T.dizi.filter(Boolean).length,Object.keys(T.taslar).length])'));}finally{await p.close();}})().catch(e=>{console.error(e);process.exit(1)});

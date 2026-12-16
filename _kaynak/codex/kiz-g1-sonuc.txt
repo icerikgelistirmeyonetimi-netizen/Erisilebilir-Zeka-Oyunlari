@@ -1,0 +1,3 @@
+Generated one image with the built-in tool and saved it as [kiz-g1.png](./kiz-g1.png). Verified **1536 × 1024 PNG**.
+
+The missing arm is painted in the requested pose. Minor variations in the original painting remain. No code or other workspace files were created.

@@ -1,0 +1,5 @@
+A square (1024x1024) portrait picture for a player card in a children's board-game app, in exactly the same hand-painted gouache storybook style as Image 1: same soft brush texture, same warm colours.
+It shows ONE friendly little computer robot, the opponent in the game: a rounded cream-coloured head shaped like a small old computer monitor, with a dark navy screen as its face; on the screen two simple round mint-green eyes and a small gentle smile; a short antenna with a round terracotta tip; light honey wood at the sides of the head like the game boards; a small piece of its cream shoulders at the bottom.
+It faces the viewer straight on and looks kind and calm, like a toy, not scary.
+The head is large and centred and fills most of the picture, so the face stays readable when the picture is shown very small (50 pixels).
+The background is one calm, flat painted colour, warm terracotta around #D08A63, with light brush texture only. No frame, no border, no rounded corners, no other objects, no text, no letters on the screen.

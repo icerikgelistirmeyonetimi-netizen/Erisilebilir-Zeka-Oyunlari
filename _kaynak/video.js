@@ -1,0 +1,8 @@
+// İki senaryoyu 30 kare/sn PNG dizisine, oradan mp4'e çevirir (önizleme)
+process.env.ZO_FILE='_kaynak/dene-kahraman.html';process.env.ZO_FLAGS='--enable-unsafe-swiftshader --use-angle=swiftshader';
+const fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');const {launch}=require('../_denetim/cdp.js');const D=process.argv[2];fs.mkdirSync(D,{recursive:true});
+(async()=>{const p=await launch(9491);try{await p.viewport(1585,992);await p.goto('');await p.eval('window.hazir');await p.eval(`H.tuval.style.width='1280px';H.tuval.style.height=Math.round(1280*354/953)+'px';H.boyutla();window.C=document.createElement('canvas');C.width=1280;C.height=476;`);let n=0;
+for(const r0 of [.1,.9]){await p.eval(`window.mr=window.mr||Math.random;Math.random=()=>${r0};H.mola();H.durum='oyun';H.isler=[H.oyun()];window.zt=0;window.bitti=0;`);
+for(let i=0;i<500;i++){const a=await p.eval(`(()=>{const o=[];for(let k=0;k<15;k++){if(bitti>20)break;if(H.durum==='bitti')bitti++;H.kare(33.33);H.ciz();const g=C.getContext('2d');g.fillStyle='#162932';g.fillRect(0,0,1280,476);g.drawImage(H.tuval,0,0,1280,476);o.push(C.toDataURL('image/jpeg',.92).split(',')[1]);}return o;})()`);if(!a.length)break;for(const b of a)fs.writeFileSync(path.join(D,String(n++).padStart(5,'0')+'.jpg'),Buffer.from(b,'base64'));}}
+console.log(n,'kare');}finally{await p.close();}
+spawnSync('C:/ffmpeg/ffmpeg-8.0.1-essentials_build/bin/ffmpeg.exe',['-y','-loglevel','error','-framerate','30','-i',path.join(D,'%05d.jpg'),'-c:v','libx264','-pix_fmt','yuv420p','-crf','19',path.join(__dirname,'ref','karakterler.mp4')],{stdio:'inherit'});})().catch(e=>{console.error(e);process.exit(1)});

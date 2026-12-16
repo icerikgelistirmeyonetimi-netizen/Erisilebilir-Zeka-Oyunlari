@@ -1,0 +1,26 @@
+# Denetimlerin geçici tarayıcı profilleri ve ölçüm çıktıları
+_denetim/profil-*/
+_denetim/goruntuler/
+_denetim/f-*.json
+_denetim/g-*.json
+_denetim/c-*.json
+_denetim/m-*.json
+_denetim/dene-*.json
+_denetim/*.json.log
+_denetim/toplu.txt
+_denetim/*.png
+
+# Codex ve üretim kayıtları: bilgisayardaki yolları ve oturum bilgilerini içerir
+*-log.txt
+*.log
+
+# Geçici dosyalar
+_kaynak/dene-sayfa.html
+__pycache__/
+*.pyc
+node_modules/
+
+# Eski kopyalar (geçmiş artık git'te tutulur)
+Erisilebilir-Zeka-Oyunlari - Kopya.html
+Erisilebilir-Zeka-Oyunlari-eski-tasarim.html
+Erisilebilir-Zeka-Oyunlari-onceki-surum.html

@@ -1,0 +1,3 @@
+Created and saved [erkek-zR.png](./erkek-zR.png) using the built-in image generator. Verified its dimensions are 1536 × 1024.
+
+The waving arm follows the requested pose. Minor texture variations are visible in the original figure. No code or other workspace files were created.

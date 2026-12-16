@@ -1,0 +1,9 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as t-xox.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A square (1024x1024) picture for a children's board-game app.
+Nine separate empty square wooden tiles in a 3 x 3 grid, all exactly the same size (about 300 pixels wide), with clear magenta gaps of about 30 pixels between them.
+Each tile is pale maple wood (#F8DDB6) with calm painted grain that is different on every tile, softly rounded corners, an uneven dark brown brush contour (#5B3721, about 7 pixels) along its edge and inside it a thin lighter painted bevel at the top and left and a slightly darker one (#DDB07C) at the bottom and right. The middle of every tile stays calm and empty.
+Style: exactly the hand-painted gouache storybook look of the wooden boards in Image 1: matte paint, soft visible brush strokes, painted wood grain, contours drawn by hand with a brush and therefore slightly uneven. Nothing is glossy: no shine, no white highlight spots, no varnish, no photographic render.
+Seen from straight above (top view, no perspective), evenly lit; all edges are exactly horizontal and vertical.
+The background outside the wood is one flat, pure magenta (#FF00FF) without any texture. No cast shadows on the background, no game pieces, no symbols, no text, no numbers.

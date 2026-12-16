@@ -1,0 +1,3 @@
+Created [sev-bil-2a.png](./sev-bil-2a.png) using the built-in image generator and both reference images.
+
+Verified **1024 × 1024 PNG**, resized without cropping. No other files were created in the folder.

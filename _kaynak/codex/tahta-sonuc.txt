@@ -1,0 +1,5 @@
+Created one image using the built-in generator and copied it to [tahta.png](./tahta.png) at 1536 × 1024.
+
+The board has the requested nine intersections and no pieces. The generated background is close to magenta but isn't uniformly `#FF00FF`.
+
+No code or additional workspace files were created.

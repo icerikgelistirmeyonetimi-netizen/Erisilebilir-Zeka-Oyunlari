@@ -1,0 +1,3 @@
+Created and saved [erkek.png](./erkek.png) at 1536×1024 using the built-in image generator. No other files or code were added.
+
+The boy’s left-side arm and surrounding objects were removed. The torso ends at approximately 70% of the image height, and the green background is close to, but not uniformly, `#00FF00`.

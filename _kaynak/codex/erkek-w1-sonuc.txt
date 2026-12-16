@@ -1,0 +1,3 @@
+Created and saved [erkek-w1.png](./erkek-w1.png) using the built-in image generator. Verified the PNG is 1536 × 1024.
+
+The hand is empty and opening upward, with the elbow low. Minor texture differences remain in the original figure. No code or other workspace files were created.

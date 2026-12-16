@@ -1,0 +1,3 @@
+Created and verified [sev-sen-2a.png](./sev-sen-2a.png) at **1024 × 1024** using the built-in image generator and your original reference.
+
+The character fills slightly more than the requested 85% of the frame. No other files were written to the folder.

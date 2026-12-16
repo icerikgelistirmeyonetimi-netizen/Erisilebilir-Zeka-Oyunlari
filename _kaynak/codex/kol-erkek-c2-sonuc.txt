@@ -1,0 +1,3 @@
+Created and saved [kol-erkek-c2.png](./kol-erkek-c2.png) using the built-in image generator. Verified the PNG is 1536 × 1024.
+
+The arm is isolated and the disc removed. Exact pixel preservation and uniform `#00FF00` cannot be guaranteed. No other workspace files were created.

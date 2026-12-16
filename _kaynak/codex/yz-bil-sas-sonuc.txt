@@ -1,0 +1,3 @@
+Saved [yz-bil-sas.png](./yz-bil-sas.png) at 1024×1024.
+
+I used the built-in image generator for the surprised expression and FFmpeg to preserve the original portrait. Verified that every pixel outside the three edited facial regions is unchanged. No other workspace files were created.

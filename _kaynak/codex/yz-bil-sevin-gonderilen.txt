@@ -1,0 +1,6 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as yz-bil-sevin.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+Make an edited version of Image 1. It is another frame of the same portrait animation: same square format (1024x1024), same character, same colours, brush texture and background. The head, the cream frame around the screen, the wooden sides, the neck and the body stay in exactly the same place, at exactly the same size, pixel for pixel.
+Change ONLY this: the robot is delighted about a good move: both eyes are thick happy upward curves (like two small arches) and the mouth is a wide open smile, a filled mint-green half circle.
+Everything else is unchanged. No motion lines, no symbols, no speech or thought bubbles, no text, no border.

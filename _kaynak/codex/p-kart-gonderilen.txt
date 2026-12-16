@@ -1,0 +1,7 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as p-kart.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A seamless, tileable square texture (1024x1024) for the backs of memory-game cards, in the same hand-painted matte gouache storybook style as Image 1.
+The ground is terracotta paint (#95402B) with soft visible brush strokes. On it, spread evenly like a block-printed wallpaper, small simple motifs painted only one tone lighter than the ground (#A8533B): leaves, little round mushrooms and five-petal flowers like the ones on the memory tiles in Image 1. Each motif is about 130 pixels wide, with calm space between them.
+Very low contrast between motifs and ground, so that a white logo placed on top stays easy to read. Nothing glossy, no white, no gradients across the picture, no border, no text.
+The left edge continues into the right edge and the top edge into the bottom edge.

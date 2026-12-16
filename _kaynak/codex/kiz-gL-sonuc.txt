@@ -1,0 +1,3 @@
+Created and verified [kiz-gL.png](./kiz-gL.png) at 1536 × 1024 using the built-in image generator. The waving forearm tilts approximately 14° farther left.
+
+The generator introduced slight texture variations elsewhere, so the original pixels are not perfectly preserved. No code or additional workspace files were created.

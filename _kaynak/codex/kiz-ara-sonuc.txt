@@ -1,0 +1,1 @@
+Generated one image using the built-in tool and saved it as [kiz-ara.png](./kiz-ara.png). Verified the PNG is 1536 × 1024. The hand matches the requested pose, though some original painting textures vary slightly. No other workspace files were created.

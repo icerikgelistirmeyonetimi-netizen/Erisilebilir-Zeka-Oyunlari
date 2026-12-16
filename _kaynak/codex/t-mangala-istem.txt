@@ -1,0 +1,7 @@
+A 3:2 landscape (1536x1024) picture for a children's board-game app.
+One empty long mangala board of honey-coloured maple wood, about 1440 pixels wide and 520 pixels high, centred, with well-rounded corners (radius about 110 pixels).
+Its top is one flat field of maple (#E2AA70) with calm painted horizontal grain, an uneven dark brown brush contour (#5B3721) around the outer edge, a thin light brush line (#F6D3A0) just inside the top edge, and along the bottom a darker band about 28 pixels high (#A86C3C) that shows the thickness of the wood.
+There are no hollows, pits, holes or lines in the board.
+Style: exactly the hand-painted gouache storybook look of the wooden boards in Image 1: matte paint, soft visible brush strokes, painted wood grain, contours drawn by hand with a brush and therefore slightly uneven. Nothing is glossy: no shine, no white highlight spots, no varnish, no photographic render.
+Seen from straight above (top view, no perspective), evenly lit; all edges are exactly horizontal and vertical.
+The background outside the wood is one flat, pure magenta (#FF00FF) without any texture. No cast shadows on the background, no game pieces, no symbols, no text, no numbers.

@@ -1,0 +1,1 @@
+Saved [yz-bil-sevin.png](./yz-bil-sevin.png) at 1024×1024. I generated the delighted expression and composited it onto the original frame, verifying that all pixels outside the facial edit areas remain unchanged. No other workspace files were created.

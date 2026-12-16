@@ -1,0 +1,5 @@
+Created one image with the built-in image generator and saved it as [kol-kiz-gR.png](./kol-kiz-gR.png) at 1536 × 1024.
+
+The arm is isolated in its original position. The generated background has slight colour variations from exact `#FF00FF`, and the arm is not pixel-identical to the original.
+
+No code or additional workspace files were created.

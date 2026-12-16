@@ -1,0 +1,5 @@
+Created one image with the built-in image generator and copied it to [kol-erkek-w1.png](./kol-erkek-w1.png).
+
+Verified the 1536×1024 dimensions. The arm is isolated, but the generated background varies slightly from exact `#00FF00`, and the arm is not pixel-identical to the original.
+
+No other workspace files were created.

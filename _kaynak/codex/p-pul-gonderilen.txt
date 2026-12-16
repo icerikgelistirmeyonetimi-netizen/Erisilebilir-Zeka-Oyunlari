@@ -1,0 +1,13 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as p-pul.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A square (1024x1024) picture for a children's board-game app.
+Four round wooden draughts discs in a 2 x 2 grid, all exactly the same size, each about 420 pixels wide.
+Top left: a light disc of pale maple wood (#F6DDB2) with a shallow painted groove ring near its rim.
+Top right: a dark disc of walnut wood (#5A3626) with the same shallow groove ring.
+Bottom left: the same light disc, with a simple five-point crown painted on it in dark reddish brown (#6B2C10), large and centred.
+Bottom right: the same dark disc, with the same simple five-point crown painted on it in warm gold (#FFD447), large and centred.
+Fine wood grain is visible on all four.
+Style: exactly the hand-painted gouache storybook look of the game pieces in Image 1: matte paint, soft visible brush strokes, gentle painted shading from a light at the upper left. Nothing is glossy: no shine, no white highlight spots, no plastic, no varnish, no photographic render.
+Seen from straight above (top view), so that each round piece is a perfect circle.
+The background is one flat, pure magenta (#FF00FF) without any texture. No cast shadows on the background, no text, no border, no other objects. The pieces do not touch each other or the picture edges.

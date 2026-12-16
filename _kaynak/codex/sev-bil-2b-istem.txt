@@ -1,0 +1,3 @@
+Make an edited version of Image 1. It is the next frame of the same animation: same square format (1024x1024), same character, same colours, brush texture and background. The head, the hair, the neck, the body and the clothes stay in exactly the same place, at exactly the same size.
+Change ONLY this: the raised fist comes down to shoulder height with the arm bent, as in a cheerful fist pump, and the other fist moves up to the top of the chest; the antenna leans a little to the right; the eyes and the smile stay.
+Everything else is unchanged. No motion lines, no sparkles, no confetti, no text, no border.

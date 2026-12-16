@@ -1,0 +1,5 @@
+Saved [erkek-ara.png](./erkek-ara.png) at **1536 × 1024** using the built-in image generator.
+
+The arm is in the requested intermediate pose, with an empty hand. There are slight texture changes outside the arm, so the original artwork isn't pixel-identical.
+
+No code or additional workspace files were created.

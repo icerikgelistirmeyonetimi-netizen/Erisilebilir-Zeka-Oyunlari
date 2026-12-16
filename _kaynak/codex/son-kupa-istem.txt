@@ -1,0 +1,5 @@
+A square (1024x1024) picture for the end-of-game window of a children's board-game app.
+A small wooden winner's cup carved from honey-coloured maple wood, painted in matte ochre yellow (#E0A93B) with a simple cream star on its front, standing on a dark walnut base; one green leaf branch on each side of it, like the leaves of the plant in Image 1.
+Style: exactly the hand-painted gouache storybook look of Image 1: matte paint, soft visible brush strokes, warm colours. Nothing is glossy: no shine, no white highlight spots, no metal reflections, no gradients, no photographic render.
+The object is centred and fills about 80 percent of the picture height.
+The background is one calm, flat painted colour, deep navy-teal (#24424F), with light brush texture only. No frame, no border, no rounded corners, no confetti, no text, no numbers, no letters.

@@ -1,0 +1,5 @@
+Created one image using the built-in image generator and saved it as [kol-kiz-al2.png](./kol-kiz-al2.png).
+
+The PNG is 1536×1024. The arm is isolated and the disc removed. The generated background has slight color variation from exact `#FF00FF`.
+
+No code or additional workspace files were created.

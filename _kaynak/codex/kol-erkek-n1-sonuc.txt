@@ -1,0 +1,3 @@
+Created one image using the built-in image generator and saved it as [kol-erkek-n1.png](./kol-erkek-n1.png).
+
+Verified the PNG is 1536 × 1024. Exact pixel preservation and uniform `#00FF00` were not independently verified. No other files were created in the folder.

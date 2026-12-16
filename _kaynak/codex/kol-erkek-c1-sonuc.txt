@@ -1,0 +1,3 @@
+Saved [kol-erkek-c1.png](./kol-erkek-c1.png) at 1536 × 1024 using the built-in image generator.
+
+The arm is isolated and the disc removed. The generated green background varies slightly from exact `#00FF00`, and the arm is not pixel-identical to the original. No other workspace files were created.

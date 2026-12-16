@@ -1,0 +1,2 @@
+const fs=require('fs'),vm=require('vm');const t=fs.readFileSync('../Erisilebilir-Zeka-Oyunlari-salon-oncesi.html','utf8');vm.runInThisContext(t.slice(t.indexOf('// ENGINE START'),t.indexOf('// ENGINE END')));
+const k=fs.readFileSync('kahraman.js','utf8');const O=eval('('+/export const OYUN = (\{.*?\});/.exec(k)[1]+')');for(const a in O){let s=Uctas.initialState(O[a][0][0]);for(const [p,y] of O[a]){if(s.turn!==p||s.over)throw new Error('sira');s=Uctas.applyMove(s,{to:y});}console.log(a,'bitti:',s.over,'kazanan:',['kiz','erkek'][s.winner],'cizgi:',s.line.join());}

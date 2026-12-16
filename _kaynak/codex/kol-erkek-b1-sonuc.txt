@@ -1,0 +1,3 @@
+Generated and copied [kol-erkek-b1.png](./kol-erkek-b1.png) at 1536×1024. Only the isolated arm remains.
+
+The generated background is slightly different from exact `#00FF00`. I preserved the original generated PNG without further editing, as requested.

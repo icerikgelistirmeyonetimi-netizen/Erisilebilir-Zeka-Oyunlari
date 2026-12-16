@@ -1,0 +1,3 @@
+Saved [yz-bil-dus2.png](./yz-bil-dus2.png) at 1024×1024.
+
+Generated one image with the built-in tool and aligned the edited regions with the original using FFmpeg. Verified that every pixel outside those regions remains unchanged. No other files were created in the folder.

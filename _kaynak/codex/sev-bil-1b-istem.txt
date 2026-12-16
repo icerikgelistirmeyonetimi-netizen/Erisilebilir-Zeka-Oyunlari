@@ -1,0 +1,3 @@
+Make an edited version of Image 1. It is the next frame of the same animation: same square format (1024x1024), same character, same colours, brush texture and background. The head, the hair, the neck, the body and the clothes stay in exactly the same place, at exactly the same size.
+Change ONLY this: the waving hand leans to the other side, as in a small friendly wave; both eyes are now two happy upward curves; the small smile stays.
+Everything else is unchanged. No motion lines, no sparkles, no confetti, no text, no border.

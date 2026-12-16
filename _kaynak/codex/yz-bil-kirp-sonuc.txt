@@ -1,0 +1,1 @@
+Saved [yz-bil-kirp.png](./yz-bil-kirp.png) at 1024×1024. I used the built-in image generator for the blink and verified that every pixel outside the two eye regions matches the original. No other project files were created.

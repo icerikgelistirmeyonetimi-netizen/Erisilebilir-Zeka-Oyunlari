@@ -1,0 +1,5 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as m-acik.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A square (1024x1024) texture that fills the whole picture edge to edge: light maple wood, painted in exactly the same calm, flat gouache way as the light tiles in the top row of Image 1, the same colour (#F0C18C) and the same soft, sparse, gently curved brush-stroke grain.
+Very low contrast, even from corner to corner. No edge, no border, no bevel, no frame, no planks, no knots, no shadow, no vignette, no shine, no objects, no text.

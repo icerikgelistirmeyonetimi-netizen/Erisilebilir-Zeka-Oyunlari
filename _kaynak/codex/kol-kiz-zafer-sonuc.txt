@@ -1,0 +1,5 @@
+Created and copied [kol-kiz-zafer.png](./kol-kiz-zafer.png) at 1536×1024 using the built-in image generator.
+
+The arm is isolated in its original position. Verification showed slight colour variations in the arm and background, so the result isn't pixel-exact `#FF00FF`.
+
+No code or additional workspace files were created.

@@ -1,0 +1,19 @@
+[
+ {"themes":"light","views":"1351x768,390x844,320x640","out":"c-light.json"},
+ {"themes":"dark","views":"1351x768,390x844,320x640","out":"c-dark.json"},
+ {"themes":"hc","views":"1351x768,390x844,320x640","out":"c-hc.json"},
+ {"themes":"light","views":"390x844,320x640,1351x768","font":200,"out":"c-200-light.json"},
+ {"themes":"dark","views":"390x844,320x640,1351x768","font":200,"out":"c-200-dark.json"},
+ {"themes":"hc","views":"390x844,320x640,1351x768","font":200,"out":"c-200-hc.json"},
+ {"themes":"light","views":"390x844,320x640,1351x768","font":125,"out":"c-125.json"},
+ {"themes":"light","views":"390x844,320x640,1351x768","font":150,"out":"c-150.json"},
+ {"themes":"light","views":"390x844,320x640,1351x768","font":175,"out":"c-175.json"},
+ {"themes":"dark","views":"320x640,1351x768","font":75,"out":"c-75.json"},
+ {"themes":"light","views":"1351x768,390x844,320x640","out":"c-aralik-light.json","extra":"spacing"},
+ {"themes":"dark,hc","views":"390x844","out":"c-aralik-dh.json","extra":"spacing"},
+ {"themes":"light","views":"1905x1080,2545x1440,3825x2160,2545x1080,1265x720,1009x768,753x1024,585x900,665x900,465x800,829x390","out":"c-genis.json","extra":"nodlg"},
+ {"themes":"light","views":"1351x657,1351x580,1085x620,1009x600,1265x800","out":"c-sinir.json","extra":"nodlg"},
+ {"themes":"dark,hc","views":"1905x1080,753x1024,665x900","out":"c-genis-dh.json","extra":"nodlg"},
+ {"themes":"light","views":"1351x768,390x844","out":"c-zorunlu.json","extra":"gercek","env":{"ZO_FLAGS":"--force-high-contrast"}},
+ {"themes":"auto","views":"1351x768,390x844","out":"c-zorunlu-oto.json","extra":"gercek","env":{"ZO_FLAGS":"--force-high-contrast"}}
+]

@@ -1,0 +1,3 @@
+Make an edited version of Image 1. Same square format (1024x1024), same child, same hair, skin, sweater, smile, brush texture, colours and background, everything in exactly the same place.
+Change ONLY the two eyes. In Image 1 the pupils are turned inwards and the child looks cross-eyed. Repaint both eyes so that the child looks straight at the viewer: in each eye the dark round pupil sits exactly in the middle of the eye white, with an equal amount of white visible on its left side and on its right side, and one tiny light highlight at the upper left of each pupil. Both eyes are the same size, at the same height, and mirror each other.
+Nothing else changes. No text, no border.

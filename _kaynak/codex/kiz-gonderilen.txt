@@ -1,0 +1,10 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as kiz.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+Make an edited version of Image 1 that shows ONLY THE GIRL. Format 3:2 landscape (1536x1024).
+Keep the girl at exactly the same position, same size, same drawing: ponytail, scrunchie, hair, face, expression, sweater collar, and the arm with the hand under her cheek. Do not move, turn, zoom or redraw her.
+Changes:
+- Remove the boy, the plant, both chairs, the table and the game board.
+- Remove completely her other arm, the one that lies on the table (its whole sleeve from the shoulder down, the cuff and the hand). Where it was, paint the plain side of her sweater: the smooth shoulder curve flows into the straight side of her torso. It looks like a cut-out puppet whose one arm is a separate piece.
+- Her sweater torso and the elbow of the supporting arm continue downwards and end in a clean horizontal edge at about 80 percent of the picture height.
+The background is one flat solid pure magenta, exactly #FF00FF, with clean edges, no shadow.

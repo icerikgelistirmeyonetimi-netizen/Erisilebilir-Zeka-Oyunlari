@@ -1,0 +1,5 @@
+const S=require('./states');const {launch,sleep}=require('./cdp');const fs=require('fs');
+(async()=>{const p=await launch(9391);try{await S.prepare(p);await p.viewport(320,640,true);await S.prefs(p,{theme:'hc',font:200});await p.goto('');
+for(const [ad,f] of [['oyun',async()=>{await S.start(p);await S.mid(p,'reversi');}],['bulmaca',async()=>{await S.bulmaca(p);}]]){await S.open(p,'reversi');await f();await sleep(300);
+const r=await p.eval(`(()=>{const c=[...document.querySelectorAll('.rv-board .coord')].find(x=>x.textContent==='H'),q=c.getBoundingClientRect(),h1=document.querySelectorAll('.rv-cell')[7].getBoundingClientRect();c.scrollIntoView({block:'center'});const q2=c.getBoundingClientRect();return {h:[q.top,q.bottom,q.left,q.right].map(Math.round),hucre:[h1.top,h1.bottom,h1.left,h1.right].map(Math.round),y:Math.round(q2.top),x:Math.round(q2.left)};})()`);console.log(ad,JSON.stringify(r));
+const b=await p.shot();fs.writeFileSync('h-'+ad+'.png',b);}}finally{await p.close();}})().catch(e=>{console.error(e);process.exit(1)});

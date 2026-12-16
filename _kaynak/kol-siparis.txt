@@ -1,0 +1,1 @@
+"kol-kiz-din|kiz-din.png" "kol-kiz-al|kiz-al.png" "kol-kiz-c0|kiz-c0.png" "kol-kiz-c1|kiz-c1.png" "kol-kiz-ara|kiz-ara.png" "kol-kiz-zafer|kiz-zafer.png" "kol-erkek-bek|erkek-bek.png" "kol-erkek-a2|erkek-a2.png" "kol-erkek-c2|erkek-c2.png" "kol-erkek-c1|erkek-c1.png" "kol-erkek-c0|erkek-c0.png" "kol-erkek-ara|erkek-ara.png" "kol-erkek-zafer|erkek-zafer.png"

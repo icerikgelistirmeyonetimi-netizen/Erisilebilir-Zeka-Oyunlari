@@ -1,0 +1,3 @@
+Created and copied [kol-erkek-a2.png](./kol-erkek-a2.png) using the built-in image generator. The image is 1536 × 1024, with the arm isolated and the disc removed.
+
+The green background has slight color variations from exact `#00FF00`. No code or additional files were written to the folder.

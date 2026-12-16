@@ -1,0 +1,3 @@
+Created [m-koyu.png](./m-koyu.png) using the built-in image generator and verified it is **1024 × 1024**. No other files were written to this folder.
+
+The texture matches the reference’s soft gouache grain. Its average color is `#8E5430`, slightly warmer than the requested `#83543A`.

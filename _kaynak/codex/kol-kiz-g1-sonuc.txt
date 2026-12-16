@@ -1,0 +1,5 @@
+Created and saved [kol-kiz-g1.png](./kol-kiz-g1.png) at 1536 × 1024 using the built-in image generator.
+
+Only the requested arm remains. The sleeve has minor color differences, and the background is close to, but not uniformly, `#FF00FF`.
+
+No code or additional workspace files were created.

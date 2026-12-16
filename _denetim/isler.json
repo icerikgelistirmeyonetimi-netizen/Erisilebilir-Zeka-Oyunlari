@@ -1,0 +1,23 @@
+[
+ {"themes":"light","views":"1366x768,390x844,320x640","out":"f-light.json"},
+ {"themes":"dark","views":"1366x768,390x844,320x640","out":"f-dark.json"},
+ {"themes":"hc","views":"1366x768,390x844,320x640","out":"f-hc.json"},
+ {"themes":"light","views":"390x844,320x640,1366x768","font":200,"out":"f-200-light.json"},
+ {"themes":"dark","views":"390x844,320x640,1366x768","font":200,"out":"f-200-dark.json"},
+ {"themes":"hc","views":"390x844,320x640,1366x768","font":200,"out":"f-200-hc.json"},
+ {"themes":"light","views":"390x844,320x640,1366x768","font":125,"out":"f-125.json"},
+ {"themes":"light","views":"390x844,320x640,1366x768","font":150,"out":"f-150.json"},
+ {"themes":"light","views":"390x844,320x640,1366x768","font":175,"out":"f-175.json"},
+ {"themes":"dark","views":"320x640,1366x768","font":75,"out":"f-75.json"},
+ {"themes":"light","views":"1366x768,390x844,320x640","out":"f-aralik-light.json","extra":"spacing"},
+ {"themes":"dark,hc","views":"390x844","out":"f-aralik-dh.json","extra":"spacing"},
+ {"themes":"light","views":"1920x1080,2560x1440,3840x2160,2560x1080,1280x720,1024x768,768x1024,600x900,680x900,480x800,844x390","out":"f-genis.json","extra":"nodlg"},
+ {"themes":"light","views":"1366x657,1366x580,1100x620,1024x600,1280x800","out":"f-sinir.json","extra":"nodlg"},
+ {"themes":"dark,hc","views":"1920x1080,768x1024,680x900","out":"f-genis-dh.json","extra":"nodlg"},
+ {"themes":"light","views":"1366x768,390x844","out":"f-zorunlu.json","extra":"gercek","env":{"ZO_FLAGS":"--force-high-contrast"}},
+ {"themes":"auto","views":"1366x768,390x844","out":"f-zorunlu-oto.json","extra":"gercek","env":{"ZO_FLAGS":"--force-high-contrast"}},
+ {"cmd":"odak","themes":"light","views":"1366x768,390x844","out":"g-light.json"},
+ {"cmd":"odak","themes":"dark","views":"1366x768,390x844","out":"g-dark.json"},
+ {"cmd":"odak","themes":"hc","views":"1366x768,390x844","out":"g-hc.json"},
+ {"cmd":"odak","themes":"light","views":"1366x768","out":"g-zorunlu.json","env":{"ZO_FLAGS":"--force-high-contrast"}}
+]

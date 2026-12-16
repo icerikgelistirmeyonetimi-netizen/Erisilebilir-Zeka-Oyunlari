@@ -1,0 +1,4 @@
+// node bak.js genişlik yükseklik [hash] [renk] [yazı] [ad] [js]
+if(process.env.ZO_TEST)process.env.ZO_FILE='_kaynak/dene-sayfa.html';const fs=require('fs'),path=require('path');process.env.ZO_FLAGS='--enable-unsafe-swiftshader --use-angle=swiftshader';const {launch,sleep}=require('../_denetim/cdp.js');
+(async()=>{const [w,h,hash,renk,yazi,ad,js]=process.argv.slice(2);const p=await launch(9482+Math.floor(Math.random()*300));try{await p.viewport(+w,+h,+w<700);await p.goto('');await p.eval(`localStorage.clear();${renk&&renk!=='-'?`localStorage.setItem('zo-theme','${renk}');`:''}${yazi&&yazi!=='-'?`localStorage.setItem('zo-font','${yazi}');`:''}`);await p.goto(hash==='-'?'':hash);await sleep(2500);
+if(js)console.log(await p.eval(js)),await sleep(700);fs.writeFileSync(path.join(__dirname,'ref',(ad||'bak')+'.png'),await p.shot(null));console.log(p.consoleErrors().join('\n'));}finally{await p.close();}})().catch(e=>{console.error(e);process.exit(1)});

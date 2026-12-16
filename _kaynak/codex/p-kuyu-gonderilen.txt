@@ -1,0 +1,10 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as p-kuyu.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A square (1024x1024) picture for a children's board-game app.
+One round hollow carved into a mangala board of light maple wood, seen from straight above, about 900 pixels wide and exactly centred. It is empty.
+The hollow is a smooth shallow bowl: its floor is pale maple wood (#F4D3A4), clear and calm, with fine curved wood grain; along the upper left inside wall there is a soft painted warm brown shade (#A86A3A) that fades out before the middle; along the lower right rim there is a thin lighter painted edge.
+The outline of the hollow is a thin dark brown painted line (#5B3721), a perfect circle. Everything outside that circle is flat magenta.
+Style: exactly the hand-painted gouache storybook look of the game pieces in Image 1: matte paint, soft visible brush strokes, gentle painted shading from a light at the upper left. Nothing is glossy: no shine, no white highlight spots, no plastic, no varnish, no photographic render.
+Seen from straight above (top view), so that each round piece is a perfect circle.
+The background is one flat, pure magenta (#FF00FF) without any texture. No cast shadows on the background, no text, no border, no other objects. The pieces do not touch each other or the picture edges.

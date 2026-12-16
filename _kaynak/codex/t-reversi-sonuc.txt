@@ -1,0 +1,1 @@
+Created [t-reversi.png](./t-reversi.png) using the built-in image generator and your reference image. Verified the PNG is 1536 × 1024. No other files were added to the folder.

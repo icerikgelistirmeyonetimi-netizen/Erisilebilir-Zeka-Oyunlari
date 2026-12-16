@@ -1,0 +1,3 @@
+Saved [kol-erkek-zR.png](./kol-erkek-zR.png) at 1536×1024 using the built-in image generator.
+
+Only the raised arm remains. Exact pixel preservation and uniform #00FF00 background are unverified.

@@ -1,0 +1,8 @@
+Use your built-in image generation tool to create ONE image, then copy the resulting PNG file into this folder as efekt.png. Do not write code or any other files.
+The images attached to this message are Image 1, in this order.
+
+A 3:2 landscape (1536x1024) sheet for a children's board-game app: eight separate small celebration pieces in a grid of 4 columns and 2 rows, with wide empty space between them, each piece about 260 pixels wide.
+Top row: a five-point star in warm cream (#FBE9C6); a five-point star in ochre yellow (#F0B93B); a single green leaf with painted veins (#7E9A4A); a five-petal flower in terracotta (#D9694A) with a yellow middle.
+Bottom row: a short curled paper ribbon in mint green (#A9DDB0); a small round dot in dusty blue (#7FA3B8); a short curled paper ribbon in terracotta (#D9694A); a small four-point sparkle star in cream (#FFF3DD).
+Style: exactly the hand-painted matte gouache storybook look of Image 1: soft visible brush strokes, simple friendly shapes with slightly uneven edges. Nothing is glossy, no shine, no gradients, no outlines.
+The background is one flat, pure magenta (#FF00FF) without any texture. No shadows, no text, no border, no other objects. The pieces do not touch each other or the picture edges.
