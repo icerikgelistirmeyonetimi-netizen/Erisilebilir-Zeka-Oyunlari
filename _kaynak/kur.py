@@ -382,8 +382,8 @@ d("    bulmacaGiris();\n", "    bulmacaGiris();\n    $('intro-ders').hidden = !d
 d("    $('bulmaca-sonraki').addEventListener('click', bulmacaSonraki);", """    $('bulmaca-sonraki').addEventListener('click', bulmacaSonraki);
     $('intro-ders').addEventListener('click', dersBaslat);
     $('ders-tekrar').addEventListener('click', dersTekrar);
-    $('ders-geri').addEventListener('click', function () { if (ders) dersGit(ders.i - 1); });
-    $('ders-atla').addEventListener('click', function () { if (!ders) return; var j = ders.i + 1, l = ders.d.adimlar; while (j < l.length && l[j].kur === undefined) j++; if (j < l.length) dersGit(j); else { ders.i = l.length - 1; dersTamam(true); } });
+    $('ders-geri').addEventListener('click', dersBolumBasi);
+    $('ders-atla').addEventListener('click', dersAtla);
     $('ders-cik').addEventListener('click', dersCik);
     $('ders-oyna').addEventListener('click', startNewAndFocus);
     $('ders-bulmaca').addEventListener('click', bulmacaSonraki);
@@ -429,7 +429,7 @@ d('''    <div class="side">\n      <section id="bulmaca-kutu"''', '''    <div cl
         <p id="ders-metin" class="bulmaca-gorev"></p>
         <p id="ders-durum" class="bulmaca-durum" hidden></p>
         <p class="side-actions bulmaca-dugmeler" id="ders-bitis" hidden><button type="button" id="ders-oyna">Oyunu başlat</button><button type="button" id="ders-bulmaca">Bulmaca çöz</button></p>
-        <p class="side-actions bulmaca-dugmeler"><button type="button" id="ders-tekrar">Yönergeyi tekrar oku</button><button type="button" id="ders-geri">Önceki adım</button><button type="button" id="ders-atla">Adımı atla</button><button type="button" id="ders-cik">Dersten çık</button></p>
+        <p class="side-actions bulmaca-dugmeler"><button type="button" id="ders-tekrar">Yönergeyi tekrar oku</button><button type="button" id="ders-geri">Bölümü baştan başlat</button><button type="button" id="ders-atla">Adımı atla</button><button type="button" id="ders-cik">Dersten çık</button></p>
       </section>
       <section id="bulmaca-kutu"''')
 
@@ -534,7 +534,7 @@ d("""    if (window.zoYuz) window.zoYuz.guncelle(playerEls, { ai: ai, sira: t, m
       var gor = ai && !bulmaca && !ders, degisir = gor && moveCount === 0 && !over, sb = pa.querySelector('.pseviye-btn'), sy = pa.querySelector('.pseviye-sabit');
       pa.hidden = !!(bulmaca || ders); sb.hidden = !degisir; sy.hidden = !gor || degisir;
       sb.className = 'pseviye-btn seviye ' + zk; sy.className = 'seviye pseviye-sabit ' + zk;
-      sb.querySelector('.pseviye-yazi').textContent = zad; sy.textContent = zad;
+      var zh = escHtml(optText(zr)) + '<span class="sv-kelime"> seviye</span>'; sb.querySelector('.pseviye-yazi').innerHTML = zh; sy.innerHTML = zh; // dar kartta yalnız "Orta" görünür
       sb.setAttribute('aria-label', zad + ', bilgisayarın zorluğunu değiştir');
     }
     if (window.zoYuz) window.zoYuz.guncelle(playerEls, { ai: ai, sira: t, mesgul: busy, bitti: over });""")

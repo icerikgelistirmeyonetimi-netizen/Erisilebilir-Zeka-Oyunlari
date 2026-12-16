@@ -48,7 +48,8 @@ async function ders(page) {
   if (/swiftshader/.test(process.env.ZO_FLAGS || '')) await page.eval(`(async function(){var b=document.querySelector('.mg-board');for(var i=0;i<60;i++){if(document.documentElement.classList.contains('hc'))break;if(b&&b.classList.contains('uc3b')&&window.zoMangala&&zoMangala.tahta&&zoMangala.tahta.yerler)break;if(!b&&(!window.zo3b||!/^(reversi|dama|dokuztas)$/.test(document.documentElement.getAttribute('data-game'))||(zo3b.etkin()&&zo3b.tahta.kareler)))break;await new Promise(function(r){setTimeout(r,100);});}await new Promise(function(r){setTimeout(r,300);});})()`);
 }
 async function dersBitir(page) {
-  for (let i = 0; i < 14 && (await page.eval(`document.getElementById('ders-sayac').textContent`)) !== 'Bitti'; i++) { await click(page, '#ders-atla'); await sleep(350); }
+  // Atla, hamle adımında beklenen hamleyi oynatır ve bilgisayarın yanıtını bekler (o sırada basılan atla yok sayılır)
+  for (let i = 0; i < 90 && (await page.eval(`document.getElementById('ders-sayac').textContent`)) !== 'Bitti'; i++) { await click(page, '#ders-atla'); await sleep(300); }
   await sleep(300);
 }
 // Bulmacada kazandırmayan bir hamle oynanır: "Olmadı" kutusu görünür, tahta kilitlenir.

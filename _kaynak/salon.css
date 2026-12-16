@@ -579,3 +579,9 @@
   .pseviye-btn:focus-visible { outline: 4px solid #ffd447; outline-offset: 3px; box-shadow: 0 0 0 3px #0e1c23; }
   @media (forced-colors: active) { .pseviye-btn:focus-visible { outline-color: Highlight; } }
 
+  /* Kartlardaki sayı ("5 taş", "Hazine: 0 taş") büyük ve koyu: kullanıcı isteği, durum rozetleri aynı boyda kalır */
+  .player .pstat { font-size: 1.32rem; line-height: 1.2; color: var(--text); font-weight: 800; }
+  html.hc .player .pstat { color: #ffffff; }
+  .p-alt .seviye, .p-alt .rd-isaret { white-space: nowrap; }
+  @container zo-main (max-width: 34rem) { .sv-kelime { display: none; } .player .pstat { font-size: 1.12rem; } }
+

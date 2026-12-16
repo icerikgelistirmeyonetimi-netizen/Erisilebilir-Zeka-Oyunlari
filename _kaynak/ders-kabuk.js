@@ -18,7 +18,7 @@
     $('ders-metin').textContent = ders.bitti ? ders.d.son : dersAdimi().metin;
     $('ders-durum').hidden = !$('ders-durum').textContent;
     $('ders-bitis').hidden = !ders.bitti;
-    $('ders-geri').hidden = ders.bitti || ders.i === 0;
+    $('ders-geri').hidden = ders.bitti || !dersAdimi() || dersAdimi().kur !== undefined; // bölümün ilk adımında baştan başlatacak bir şey yok
     $('ders-atla').hidden = !!ders.bitti;
     $('ders-bulmaca').hidden = !bulmacaVar(cur.id);
   }
@@ -28,6 +28,7 @@
   function dersKur(onEk, gecikme) {
     var a = dersAdimi();
     clearTimeout(aiTimer); busy = false;
+    ders.surum = (ders.surum || 0) + 1; ders.bekliyor = false; // önceki adımdan bekleyen bilgisayar yanıtı bu tahtaya karışmasın
     if (a.kur !== undefined) {
       cur.newGame(cfg); cur.bulmacaKur(a.kur); moveCount = 0;
       if (window.zo3b) window.zo3b.yeni();
@@ -50,18 +51,18 @@
     cur.focusBoard();
   }
   // Geri ya da ileri gider. Tahtası kurulu olmayan bir adım (önceki adımın tahtasıyla süren) yerine kurulu olan en yakın önceki adım açılır.
-  function dersGit(i) {
+  function dersGit(i, onEk) {
     if (!ders) return;
     var j = Math.max(0, Math.min(ders.d.adimlar.length - 1, i));
     while (j > 0 && ders.d.adimlar[j].kur === undefined) j--;
     ders.bitti = false; ders.i = j;
-    dersKur('Adım ' + (j + 1) + '.');
+    dersKur((onEk ? onEk + ' ' : '') + 'Adım ' + (j + 1) + '.');
     cur.focusBoard();
   }
   // Doğru eylemden sonra: açıklama söylenir, sonraki adıma geçilir
   function dersTamam(atlandi) {
     var a = dersAdimi(); if (!a) return;
-    var sonra = atlandi ? 'Son adımı atladın.' : a.sonra || 'Güzel.'; // atlanan adımın sonucu ("oyun bitti, kazandın") olmamış şeyi söylemesin
+    var sonra = atlandi ? 'Adımı atladın.' : a.sonra || 'Güzel.'; // atlanan adımın sonucu olmamış bir şeyi söylemesin
     ders.i++;
     if (ders.i >= ders.d.adimlar.length) {
       ders.bitti = true; dersDurum(sonra, atlandi ? 'ipucu' : 'cozuldu');
@@ -102,17 +103,17 @@
     if (!ders || ders.bitti || kim !== 0) return;
     var a = dersAdimi(); if (!a || (a.bekle.tur !== 'hamle' && a.bekle.tur !== 'serbest')) return;
     // Sıra oyuncuda kaldıysa (art arda alma, üçlüden sonra taş alma, Mangala'da ek hamle) sonraki adım aynı tahtada sürer
-    var yanit = (a.bilgisayar || []).slice();
+    var yanit = (a.bilgisayar || []).slice(), v = ders.surum;
     ders.bekliyor = true;
     (function sonraki() {
-      if (!ders) return;
+      if (!ders || ders.surum !== v) return;
       if (yanit.length && !cur.over() && cur.turn() === 1) {
         busy = true; render();
-        aiTimer = setTimeout(function () { if (!ders) return; busy = false; commit(yanit.shift()); sonraki(); }, Math.max(900, window.zo3b && window.zo3b.kalan() ? window.zo3b.kalan() + 600 : 0));
+        aiTimer = setTimeout(function () { if (!ders || ders.surum !== v) return; busy = false; commit(yanit.shift()); sonraki(); }, Math.max(900, window.zo3b && window.zo3b.kalan() ? window.zo3b.kalan() + 600 : 0));
         return;
       }
       ders.bekliyor = false;
-      setTimeout(function () { if (ders && !ders.bitti) dersTamam(); }, 120);
+      setTimeout(function () { if (ders && !ders.bitti && ders.surum === v) dersTamam(); }, 120);
     })();
   }
   // Kareye gitme adımı: odak beklenen kareye gelince tamamlanır
@@ -131,6 +132,23 @@
     if (!ders) { say('Okunacak bir ders yönergesi yok.'); return; }
     var t = ders.bitti ? ders.d.son : dersAdimi().metin;
     say((ders.bitti ? '' : 'Adım ' + (ders.i + 1) + '. ') + t, true);
+  }
+  // Adımı atla: ders kesintisiz bir oyun olduğu için hamle adımında beklenen hamle oyuncunun yerine oynanır (bilgisayarın yanıtları da gelir),
+  // böylece tahta sonraki adımın beklediği durumda kalır. Kareye gitme ve tuş adımlarında yalnız sonraki adıma geçilir.
+  function dersAtla() {
+    if (!ders || ders.bitti || ders.bekliyor) return;
+    var a = dersAdimi(), b = a.bekle;
+    if (b.tur === 'hamle' || b.tur === 'serbest') {
+      if (!canHumanAct()) return;
+      var m = b.tur === 'hamle' ? (Array.isArray(b.hamle) ? b.hamle[0] : b.hamle) : Bulmaca.UY[cur.id].moves(cur.bulmacaDurum())[0];
+      humanMove(m);
+    } else dersTamam(true);
+  }
+  // Bölümü baştan başlat: bulunulan bölümün (tahtanın kurulduğu adımın) başına döner
+  function dersBolumBasi() {
+    if (!ders || ders.bitti) return;
+    var j = ders.i; while (j > 0 && ders.d.adimlar[j].kur === undefined) j--;
+    dersGit(j, 'Bölüm baştan başladı.');
   }
   function dersCik() { ders = null; dersKutu(); openGame(cur.id); }
 
