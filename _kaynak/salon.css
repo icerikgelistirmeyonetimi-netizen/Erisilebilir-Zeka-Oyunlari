@@ -556,7 +556,7 @@
   .player .rakip-degis { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; box-shadow: none; cursor: pointer; }
   .player .rakip-degis:hover { background-color: color-mix(in srgb, var(--info-bg) 30%, transparent); }
   .player .rakip-degis:focus-visible { outline: 4px solid #ffd447; outline-offset: 3px; box-shadow: 0 0 0 3px #0e1c23; }
-  .rd-isaret { display: inline-flex; align-self: flex-start; align-items: center; gap: .3rem; margin-top: .32rem; padding: .1rem .6rem .12rem .45rem; border-radius: 999px;
+  .rd-isaret { display: inline-flex; align-self: flex-start; align-items: center; gap: .3rem; margin-top: 0; padding: .1rem .6rem .12rem .45rem; border-radius: 999px;
     border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); font-size: .86rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
   .rd-isaret svg { width: 1.15em; height: 1.15em; flex: none; }
   .player:has(> .rakip-degis:hover) .rd-isaret { border-color: var(--info-text); }
@@ -568,4 +568,14 @@
      Taşma sayfanın kenarını geçince yatay çubuk açılıyor, tahta alçalıp daralıyor, 3B resim eski ölçüde kalıp çukurlar halkalardan kayıyordu.
      Tahta alanı yatayda kırpılır; odak çerçevesi ve gölge için kenarda küçük pay kalır. */
   html:is([data-game="mangala"], [data-game="reversi"], [data-game="dama"], [data-game="dokuztas"]) .board-area { overflow-x: clip; overflow-clip-margin: .6rem; }
+
+  /* Alt satır: seviye (oyun başında düğme) ve "Değiştir" işareti. Satır kartı kaplayan düğmenin üstündedir; yalnız seviye düğmesi tıklanır, gerisi alttaki düğmeye geçer. */
+  .p-alt { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .32rem; pointer-events: none; }
+  /* Üç rozet aynı boyda; seviye düğmesi dokunma hedefi en az 24 piksel */
+  .p-alt .seviye, .p-alt .pseviye-btn.seviye, .p-alt .rd-isaret { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 1.62rem; margin: 0; padding: 0 .6rem; font-size: .84rem; line-height: 1.2; border-width: 2px; min-width: 0; }
+  .p-alt .pseviye-btn { pointer-events: auto; display: inline-flex; align-items: center; gap: .2rem; margin: 0; font-family: inherit; font-weight: 800; cursor: pointer; box-shadow: none; }
+  .pseviye-btn svg { width: 1em; height: 1em; flex: none; }
+  .pseviye-btn:hover { outline: 2px solid currentColor; outline-offset: 1px; }
+  .pseviye-btn:focus-visible { outline: 4px solid #ffd447; outline-offset: 3px; box-shadow: 0 0 0 3px #0e1c23; }
+  @media (forced-colors: active) { .pseviye-btn:focus-visible { outline-color: Highlight; } }
 

@@ -1897,7 +1897,7 @@
   .player .rakip-degis { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; box-shadow: none; cursor: pointer; }
   .player .rakip-degis:hover { background-color: color-mix(in srgb, var(--info-bg) 30%, transparent); }
   .player .rakip-degis:focus-visible { outline: 4px solid #ffd447; outline-offset: 3px; box-shadow: 0 0 0 3px #0e1c23; }
-  .rd-isaret { display: inline-flex; align-self: flex-start; align-items: center; gap: .3rem; margin-top: .32rem; padding: .1rem .6rem .12rem .45rem; border-radius: 999px;
+  .rd-isaret { display: inline-flex; align-self: flex-start; align-items: center; gap: .3rem; margin-top: 0; padding: .1rem .6rem .12rem .45rem; border-radius: 999px;
     border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); font-size: .86rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
   .rd-isaret svg { width: 1.15em; height: 1.15em; flex: none; }
   .player:has(> .rakip-degis:hover) .rd-isaret { border-color: var(--info-text); }
@@ -1909,6 +1909,16 @@
      Taşma sayfanın kenarını geçince yatay çubuk açılıyor, tahta alçalıp daralıyor, 3B resim eski ölçüde kalıp çukurlar halkalardan kayıyordu.
      Tahta alanı yatayda kırpılır; odak çerçevesi ve gölge için kenarda küçük pay kalır. */
   html:is([data-game="mangala"], [data-game="reversi"], [data-game="dama"], [data-game="dokuztas"]) .board-area { overflow-x: clip; overflow-clip-margin: .6rem; }
+
+  /* Alt satır: seviye (oyun başında düğme) ve "Değiştir" işareti. Satır kartı kaplayan düğmenin üstündedir; yalnız seviye düğmesi tıklanır, gerisi alttaki düğmeye geçer. */
+  .p-alt { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .32rem; pointer-events: none; }
+  /* Üç rozet aynı boyda; seviye düğmesi dokunma hedefi en az 24 piksel */
+  .p-alt .seviye, .p-alt .pseviye-btn.seviye, .p-alt .rd-isaret { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 1.62rem; margin: 0; padding: 0 .6rem; font-size: .84rem; line-height: 1.2; border-width: 2px; min-width: 0; }
+  .p-alt .pseviye-btn { pointer-events: auto; display: inline-flex; align-items: center; gap: .2rem; margin: 0; font-family: inherit; font-weight: 800; cursor: pointer; box-shadow: none; }
+  .pseviye-btn svg { width: 1em; height: 1em; flex: none; }
+  .pseviye-btn:hover { outline: 2px solid currentColor; outline-offset: 1px; }
+  .pseviye-btn:focus-visible { outline: 4px solid #ffd447; outline-offset: 3px; box-shadow: 0 0 0 3px #0e1c23; }
+  @media (forced-colors: active) { .pseviye-btn:focus-visible { outline-color: Highlight; } }
 
 </style>
 <script>
@@ -4141,7 +4151,13 @@ var Shell = (function () {
       d.innerHTML = '<span class="avatar" aria-hidden="true"></span><span class="pinfo" aria-hidden="true"><span class="pname"></span><span class="pstat"></span></span><span class="pbadge" aria-hidden="true"></span>' +
         (playerEls.length ? '<button type="button" class="rakip-degis"><span class="sr-only rd-ad"></span></button>' : '');
       // Görünen işaret adın altında, kendi satırında durur: ad sıkışıp sözcük ortasından bölünmez (tıklama bütün kartta, düğmenin üstünde)
-      if (playerEls.length) d.querySelector('.pinfo').insertAdjacentHTML('beforeend', '<span class="rd-isaret"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span>');
+      // Alt satırda bilgisayarın seviyesi (oyun başında, ilk hamleden önce tıklanınca değişir) ve "Değiştir" işareti.
+      // Bu satırdaki seviye düğmesi okunur ve odaklanır; ad ve taş sayısı ekran okuyucudan gizli kalır.
+      if (playerEls.length) {
+        var pi = d.querySelector('.pinfo'); pi.removeAttribute('aria-hidden');
+        pi.querySelector('.pname').setAttribute('aria-hidden', 'true'); pi.querySelector('.pstat').setAttribute('aria-hidden', 'true');
+        pi.insertAdjacentHTML('beforeend', '<span class="p-alt"><button type="button" class="pseviye-btn seviye" hidden><span class="pseviye-yazi"></span><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><span class="seviye pseviye-sabit" aria-hidden="true" hidden></span><span class="rd-isaret" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span></span>');
+      }
       box.appendChild(d); playerEls.push(d);
     });
   }
@@ -4161,7 +4177,16 @@ var Shell = (function () {
         : !active ? '' : busy && ai && p === 1 ? 'Düşünüyor<span class="think"><i></i><i></i><i></i></span>' : x.you ? 'Sıra sende' : 'Sırada';
     });
     var rb = playerEls[1] && playerEls[1].querySelector('.rakip-degis');
-    if (rb) { rb.hidden = !!(bulmaca || ders); rb.querySelector('.rd-ad').textContent = 'Rakibi değiştir, şu an ' + (ai ? 'bilgisayar' : 'iki kişilik oyun'); }
+    var zr = $('set-difficulty'), zad = optText(zr) + ' seviye', zk = { easy: 's1', medium: 's2', hard: 's3' }[zr.value] || 's2';
+    if (rb) { rb.hidden = !!(bulmaca || ders); rb.querySelector('.rd-ad').textContent = 'Rakibi değiştir, şu an ' + (ai ? 'bilgisayar, ' + zad : 'iki kişilik oyun'); }
+    var pa = playerEls[1] && playerEls[1].querySelector('.p-alt');
+    if (pa) { // seviye: bilgisayara karşı oyunda görünür; ilk hamleden önce düğmedir, sonra yalnız yazı
+      var gor = ai && !bulmaca && !ders, degisir = gor && moveCount === 0 && !over, sb = pa.querySelector('.pseviye-btn'), sy = pa.querySelector('.pseviye-sabit');
+      pa.hidden = !!(bulmaca || ders); sb.hidden = !degisir; sy.hidden = !gor || degisir;
+      sb.className = 'pseviye-btn seviye ' + zk; sy.className = 'seviye pseviye-sabit ' + zk;
+      sb.querySelector('.pseviye-yazi').textContent = zad; sy.textContent = zad;
+      sb.setAttribute('aria-label', zad + ', bilgisayarın zorluğunu değiştir');
+    }
     if (window.zoYuz) window.zoYuz.guncelle(playerEls, { ai: ai, sira: t, mesgul: busy, bitti: over });
     if (window.zoMangala && cur.id === 'mangala') window.zoMangala.goster(null);
     var note = cur.note ? cur.note() : '';
@@ -4277,7 +4302,14 @@ var Shell = (function () {
     if (gameInProgress()) confirmThen('Rakibi değiştir', 'Süren oyun silinecek. ' + ad + ' yeni oyun başlatılsın mı?', 'Evet, değiştir', yap);
     else yap();
   }
-  $('players').addEventListener('click', function (e) { if (e.target.closest('.rakip-degis')) rakipDegistir(); });
+  // Seviye düğmesi: oyun başında (ilk hamleden önce) Kolay → Orta → Zor → Kolay. Ayarlardaki zorlukla aynı yere saklanır.
+  function zorlukDegistir() {
+    if (bulmaca || ders || cfg.mode !== 'ai' || moveCount > 0) return;
+    var s = $('set-difficulty'), sira = ['easy', 'medium', 'hard'];
+    s.value = sira[(sira.indexOf(s.value) + 1) % 3]; saveSettings(); renderPlayers();
+    say('Bilgisayarın zorluğu: ' + optText(s) + '.');
+  }
+  $('players').addEventListener('click', function (e) { if (e.target.closest('.pseviye-btn')) { zorlukDegistir(); return; } if (e.target.closest('.rakip-degis')) rakipDegistir(); });
   function startNewAndFocus() {
     var first = !boardIntro;
     boardIntro = true;

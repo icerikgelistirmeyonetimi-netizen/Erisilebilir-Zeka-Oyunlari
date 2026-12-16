@@ -7,8 +7,21 @@ const d=()=>p.eval(`(()=>{const b=document.querySelector('.rakip-degis');return 
 const bekle=(x,o,t)=>{for(const k in o)if(x[k]!==o[k]){hata(t+' '+k+'='+x[k]+' (beklenen '+o[k]+')');return;}y('  ✓',t,JSON.stringify(x));};
 await p.viewport(1366,768,false);await S.prefs(p,{theme:'dark',font:100});await p.goto('');await p.eval(`localStorage.removeItem('zo-settings-reversi')`);await sleep(300);
 await S.open(p,'reversi');await p.eval(`document.querySelector('input[name=mode][value=ai]').checked=true`);await S.start(p);await sleep(600);
-bekle(await d(),{mod:'ai',dugme:true,ad:'Rakibi değiştir, şu an bilgisayar',kart2:'Bilgisayar'},'başta bilgisayara karşı');
+bekle(await d(),{mod:'ai',dugme:true,ad:'Rakibi değiştir, şu an bilgisayar, Orta seviye',kart2:'Bilgisayar'},'başta bilgisayara karşı');
 if(O)fs.writeFileSync(O+'rk-1366.png',await p.shot());
+// Seviye: oyun başında düğme, tıklanınca Orta → Zor → Kolay; duyurulur, saklanır; ilk hamleden sonra yalnız yazı
+const sv=()=>p.eval(`(()=>{const b=document.querySelector('.pseviye-btn'),y=document.querySelector('.pseviye-sabit');return {dugme:!b.hidden,yazi:!y.hidden,etiket:b.getAttribute('aria-label'),gorunen:(b.hidden?y:b).textContent,secim:document.getElementById('set-difficulty').value,duyuru:document.getElementById('sr-say').textContent}})()`);
+bekle(await sv(),{dugme:true,yazi:false,etiket:'Orta seviye, bilgisayarın zorluğunu değiştir',gorunen:'Orta seviye'},'oyun başında seviye düğmesi');
+await p.eval(`document.querySelector('.pseviye-btn').focus()`);await p.key('Enter');await sleep(300);
+bekle(await sv(),{gorunen:'Zor seviye',secim:'hard',duyuru:'Bilgisayarın zorluğu: Zor.'},'Enter ile Zor oldu, duyuruldu');
+const odakta=await p.eval(`document.activeElement.className`);/pseviye-btn/.test(odakta)?y('  ✓ odak düğmede kaldı'):hata('odak kayboldu: '+odakta);
+await p.eval(`document.querySelector('.pseviye-btn').click()`);await sleep(200);bekle(await sv(),{gorunen:'Kolay seviye',secim:'easy'},'tıklayınca Kolay oldu');
+const kz=await p.eval(`JSON.parse(localStorage.getItem('zo-settings-reversi')||'{}').difficulty`);kz==='easy'?y('  ✓ zorluk saklandı'):hata('zorluk saklanmadı '+kz);
+await p.eval(`document.querySelector('.pseviye-btn').click()`);await sleep(200);
+await p.eval(`document.querySelector('#board-app .rv-cell .hint').parentNode.click()`);await sleep(600);bekle(await sv(),{dugme:false,yazi:true,gorunen:'Orta seviye'},'ilk hamleden sonra yalnız yazı');
+const ad2=await p.eval(`document.querySelector('.rd-ad').textContent`);/Orta seviye$/.test(ad2)?y('  ✓ rakip düğmesinin adı seviyeyi söylüyor:',ad2):hata('ad: '+ad2);
+if(O)fs.writeFileSync(O+'rk-seviye.png',await p.shot());
+await S.open(p,'reversi');await S.start(p);await sleep(500);
 await p.eval(`document.querySelector('.rakip-degis').click()`);await sleep(600);
 bekle(await d(),{mod:'2p',onay:false,ad:'Rakibi değiştir, şu an iki kişilik oyun'},'hamle yokken onaysız iki kişiliğe geçti');
 const kayit=await p.eval(`JSON.parse(localStorage.getItem('zo-settings-reversi')||'{}').mode`);kayit==='2p'?y('  ✓ tercih saklandı'):hata('tercih saklanmadı '+kayit);
@@ -17,8 +30,10 @@ await p.eval(`document.querySelector('.rakip-degis').focus()`);await p.key('Ente
 await p.key('Escape');await sleep(300);bekle(await d(),{onay:false,mod:'2p',odak:'rakip-degis'},'Hayır: değişmedi, odak düğmede');
 await p.eval(`document.querySelector('.rakip-degis').click()`);await sleep(400);await p.eval(`document.getElementById('confirm-yes').click()`);await sleep(700);
 bekle(await d(),{mod:'ai',kart2:'Bilgisayar'},'Evet: bilgisayara karşı yeni oyun');
+const s2=await p.eval(`!document.querySelector('.pseviye-btn').hidden`);s2?y('  ✓ yeni oyunda seviye yine değiştirilebilir'):hata('yeni oyunda seviye düğmesi yok');
 const ax=await p.send('Accessibility.getFullAXTree',{});const bt=ax.nodes.find(n=>n.role&&n.role.value==='button'&&n.name&&/^Rakibi değiştir/.test(n.name.value));bt?y('  ✓ ağaçta düğme:',bt.name.value):hata('ağaçta düğme yok');
-const gizli=ax.nodes.filter(n=>!n.ignored&&n.name&&/^(Sen|Bilgisayar)$/.test(n.name.value)&&n.role&&n.role.value==='StaticText').length;gizli?hata('kart yazıları okunuyor '+gizli):y('  ✓ kart yazıları ekran okuyucudan gizli');
+const bs=ax.nodes.find(n=>n.role&&n.role.value==='button'&&n.name&&/seviye, bilgisayarın zorluğunu değiştir$/.test(n.name.value));bs?y('  ✓ ağaçta seviye düğmesi:',bs.name.value):hata('ağaçta seviye düğmesi yok');
+const gizli=ax.nodes.filter(n=>!n.ignored&&n.name&&/^(Sen|Bilgisayar|\\d+ taş|Değiştir)$/.test(n.name.value)&&n.role&&n.role.value==='StaticText').length;gizli?hata('kart yazıları okunuyor '+gizli):y('  ✓ kart yazıları ekran okuyucudan gizli');
 await S.open(p,'reversi');await S.bulmaca(p);bekle(await d(),{dugme:false},'bulmacada düğme yok');
 await S.open(p,'dama');await S.ders(p);bekle(await d(),{dugme:false},'derste düğme yok');
 // Telefonda ve Mangala'da görünüm
