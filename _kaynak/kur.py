@@ -27,8 +27,8 @@ i = t.rindex('</style>'); t = t[:i] + oku('salon.css').lstrip('\n') + t[i:]
 # ---------- Başlangıç betiği: renk düzeni ve geniş düzen ----------
 d("    t = localStorage.getItem('zo-theme') || (localStorage.getItem('zo-contrast') === '1' ? 'hc' : 'auto');", "    t = localStorage.getItem('zo-theme') || (localStorage.getItem('zo-contrast') === '1' ? 'hc' : 'salon');")
 d("var d = document.documentElement, f = 100, t = 'auto';", "var d = document.documentElement, f = 100, t = 'salon';")
-d("  // Renk düzeni: 'light' açık, 'dark' koyu, 'hc' yüksek kontrast.", "  // Seçim yapılmadıysa sayfanın kendi renkleri (koyu) gelir; cihaz \"daha fazla kontrast\" istiyorsa yüksek kontrast gelir.\n  // Renk düzeni: 'light' açık, 'dark' koyu, 'hc' yüksek kontrast.")
-d("var eff = t === 'light' || t === 'dark' || t === 'hc' ? t : ", "var eff = t === 'light' || t === 'dark' || t === 'hc' ? t : t === 'salon' ? (mqMore && mqMore.matches ? 'hc' : 'dark') : ")
+d("  // Renk düzeni: 'light' açık, 'dark' koyu, 'hc' yüksek kontrast.", "  // Seçim yapılmadıysa açık renkler gelir (kullanıcı kararı, 2026-12-16); cihaz \"daha fazla kontrast\" istiyorsa yüksek kontrast gelir.\n  // Renk düzeni: 'light' açık, 'dark' koyu, 'hc' yüksek kontrast.")
+d("var eff = t === 'light' || t === 'dark' || t === 'hc' ? t : ", "var eff = t === 'light' || t === 'dark' || t === 'hc' ? t : t === 'salon' ? (mqMore && mqMore.matches ? 'hc' : 'light') : ")
 d("h / rem >= (d.getAttribute('data-game') === 'mangala' ? 40 : 28);", "h / rem >= (d.getAttribute('data-game') === 'mangala' ? 40 : d.classList.contains('on-menu') || !d.getAttribute('data-game') ? 34 : 28);")
 
 # ---------- Sayfa ----------
@@ -183,7 +183,11 @@ d("    $('page-title').textContent = HOME_TITLE;\n    document.title = HOME_TITL
 d("    cur.build($('board-app'));\n    showIntro();\n", "    cur.build($('board-app'));\n    showIntro();\n    ekran('oyun');\n")
 d("  // ---------- Gezinme ----------\n", "  // ---------- Gezinme ----------\n  // Ana sayfadaki canlandırmalar hangi ekranın açık olduğunu buradan öğrenir (oyun açılınca dururlar).\n  function ekran(ad) { document.dispatchEvent(new CustomEvent('zo-ekran', { detail: ad })); }\n")
 d("if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('hc')) return;", "if (!window.zoHareket || !window.zoHareket() || document.documentElement.classList.contains('hc')) return;")
-d("var themePref = stored('zo-theme') || (stored('zo-contrast') === '1' ? 'hc' : 'auto');", "var themePref = stored('zo-theme') || (stored('zo-contrast') === '1' ? 'hc' : document.documentElement.classList.contains('hc') ? 'hc' : 'dark');")
+d("var themePref = stored('zo-theme') || (stored('zo-contrast') === '1' ? 'hc' : 'auto');", "var themePref = stored('zo-theme') || (stored('zo-contrast') === '1' ? 'hc' : document.documentElement.classList.contains('hc') ? 'hc' : 'light');")
+# Ayarlar: varsayılan olan açık renkler listenin başında
+d("""            <option value="dark">Koyu renkler</option>
+            <option value="light">Beyaz (açık renkler)</option>""", """            <option value="light">Beyaz (açık renkler)</option>
+            <option value="dark">Koyu renkler</option>""")
 d("  applyTheme();\n  var fontSize", "  if (stored('zo-theme') || stored('zo-contrast') === '1') applyTheme();\n  var fontSize")
 d("    if (id === 'set-verbose')", "    if (id === 'set-hareket') return; // bu ayarı ana sayfanın 3B katmanı saklar ve uygular\n    if (id === 'set-verbose')")
 d("look: function (p) { return { tone: p ? 'red' : 'blue'", "look: function (p) { return { tone: p ? 'red' : 'blue'", 0)
@@ -403,7 +407,7 @@ d('''          <label class="inline"><input type="checkbox" id="set-verbose" che
 # Bulmacada yanlış hamle: ayar açıksa hemen söylenir (oyun yine sürer)
 d("    if (kim === 0 && !b.hata && !cur.over() && !b.cz.W(t, b.kalan)) b.hata = b.n - once + 1;", """    if (kim === 0 && !b.hata && !cur.over() && !b.cz.W(t, b.kalan)) {
       b.hata = b.n - once + 1;
-      if ($('set-bulmaca-uyar').checked) { var uy = 'Dikkat: bu hamleden sonra görev artık zorla yapılamıyor. İstersen devam et ya da Baştan dene düğmesine bas.'; r.text += ' ' + uy; bulmacaDurumYaz(uy); }
+      if ($('set-bulmaca-uyar').checked) { var uy = 'Dikkat: bu hamleden sonra görev artık zorla yapılamıyor. İstersen devam et ya da Baştan dene düğmesine bas.'; r.text += ' ' + uy; bulmacaDurumYaz(uy, 'dikkat'); }
     }""")
 # Reversi: karelerin "kaç taş çevirir" bilgisi bulmacada da söylenir. Kullanıcı kararı: gören çocuk tahtaya bakıp sayar, görmeyen
 # çocuk için her yönü akılda tutarak saymak orantısız yüktür. Kapatmak isteyen "Oynanabilir kareleri belirt" ayarını kullanır.
@@ -504,6 +508,31 @@ d("  function openHelp() { openDlg('help-dialog', 'help-title'); }\n", """  func
   ['end-dialog', 'confirm-dialog'].concat(DIALOGS).forEach(function (id) { $(id).addEventListener('close', function () { if (navdan) kebapOdak(); }); });
   window.addEventListener('hashchange', function () { kebapKapat(false); });
   window.addEventListener('resize', function () { if (!kebapGorunur()) kebapKapat(false); });
+""")
+
+# ---------- Rakip seçimi robot kartından da yapılır (kullanıcı isteği, 2026-12-16) ----------
+# Bilgisayarın kartında "Değiştir" düğmesi: bilgisayara karşı ↔ iki kişilik. Süren oyun varsa onay sorulur; bulmaca ve derste görünmez.
+# Kartların yazıları ekran okuyucudan gizli kalır (durum ayrıca okunur); düğme okunur ve odaklanır.
+d('    <div class="players" id="players" aria-hidden="true"></div>', '    <div class="players" id="players"></div>')
+d("""      d.innerHTML = '<span class="avatar"></span><span class="pinfo"><span class="pname"></span><span class="pstat"></span></span><span class="pbadge"></span>';""",
+  """      d.innerHTML = '<span class="avatar" aria-hidden="true"></span><span class="pinfo" aria-hidden="true"><span class="pname"></span><span class="pstat"></span></span><span class="pbadge" aria-hidden="true"></span>' +
+        (playerEls.length ? '<button type="button" class="rakip-degis"><span class="sr-only rd-ad"></span></button>' : '');
+      // Görünen işaret adın altında, kendi satırında durur: ad sıkışıp sözcük ortasından bölünmez (tıklama bütün kartta, düğmenin üstünde)
+      if (playerEls.length) d.querySelector('.pinfo').insertAdjacentHTML('beforeend', '<span class="rd-isaret"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span>');""")
+d("""    if (window.zoYuz) window.zoYuz.guncelle(playerEls, { ai: ai, sira: t, mesgul: busy, bitti: over });""",
+  """    var rb = playerEls[1] && playerEls[1].querySelector('.rakip-degis');
+    if (rb) { rb.hidden = !!(bulmaca || ders); rb.querySelector('.rd-ad').textContent = 'Rakibi değiştir, şu an ' + (ai ? 'bilgisayar' : 'iki kişilik oyun'); }
+    if (window.zoYuz) window.zoYuz.guncelle(playerEls, { ai: ai, sira: t, mesgul: busy, bitti: over });""")
+d("  function startNewAndFocus() {\n", """  // Robot kartındaki Değiştir düğmesi: rakip bilgisayar ↔ iki kişi. Ayar saklanır, yeni oyun başlar, odak tahtaya gider.
+  function rakipDegistir() {
+    if (bulmaca || ders) return;
+    var yeni = cfg.mode === 'ai' ? '2p' : 'ai', ad = yeni === 'ai' ? 'Bilgisayara karşı' : 'İki kişilik';
+    var yap = function () { document.querySelector('input[name=mode][value="' + yeni + '"]').checked = true; updateStarterOptions(); saveSettings(); startNewAndFocus(); };
+    if (gameInProgress()) confirmThen('Rakibi değiştir', 'Süren oyun silinecek. ' + ad + ' yeni oyun başlatılsın mı?', 'Evet, değiştir', yap);
+    else yap();
+  }
+  $('players').addEventListener('click', function (e) { if (e.target.closest('.rakip-degis')) rakipDegistir(); });
+  function startNewAndFocus() {
 """)
 
 # ---------- 3B katman ----------

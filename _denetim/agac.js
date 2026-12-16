@@ -105,8 +105,15 @@ async function ax(page, label) {
     // Kayıtlı koyu tercih sayfa yeniden açılınca korunuyor mu?
     await page.eval(`(function(){localStorage.setItem('zo-theme','dark');})()`); await page.goto('mangala'); await sleep(300);
     t.kayitliKoyu = await page.eval(`document.documentElement.className + ' / seçili: ' + document.getElementById('set-theme').value`);
+    // "Cihazın ayarına uy" seçiliyse cihaz koyuyken koyu düzen gelir
+    await page.eval(`localStorage.setItem('zo-theme','auto')`); await page.media({ 'prefers-color-scheme': 'dark' }); await page.goto(''); await sleep(250);
+    t.otoKoyu = await page.eval(`document.documentElement.className + ' / seçili: ' + document.getElementById('set-theme').value`);
+    await page.media({}); await page.eval(`localStorage.removeItem('zo-theme')`); await sleep(100);
     console.log('RENK DÜZENİ:', JSON.stringify(t, null, 1));
-    if (!/dark/.test(t.cihazKoyu)) fails.push('cihaz koyu iken koyu düzen açılmadı');
+    // Kullanıcı kararı (2026-12-16): seçim yoksa açık renkler gelir, cihaz koyu görünümde olsa da
+    if (!/seçili: light/.test(t.varsayilan) || /dark|hc/.test(t.varsayilan.split(' / ')[0])) fails.push('varsayılan açık renkler değil: ' + t.varsayilan);
+    if (/dark|hc/.test(t.cihazKoyu)) fails.push('seçim yokken cihaz koyu diye koyu düzen açıldı (varsayılan açık olmalı)');
+    if (!/dark/.test(t.otoKoyu)) fails.push('"Cihazın ayarına uy" seçiliyken cihaz koyu iken koyu düzen açılmadı');
     if (!/hc/.test(t.cihazKontrast)) fails.push('cihaz daha fazla kontrast isterken yüksek kontrast açılmadı');
     if (/hc|dark/.test(t.zorunluRenk.replace('dark', 'dark')) && /hc/.test(t.zorunluRenk)) fails.push('zorunlu renklerde yüksek kontrast sınıfı eklendi');
     if (!/hc/.test(t.eskiTercih)) fails.push('eski yüksek kontrast tercihi korunmadı');

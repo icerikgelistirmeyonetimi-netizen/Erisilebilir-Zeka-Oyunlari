@@ -22,7 +22,7 @@
     $('ders-atla').hidden = !!ders.bitti;
     $('ders-bulmaca').hidden = !bulmacaVar(cur.id);
   }
-  function dersDurum(t) { $('ders-durum').textContent = t; $('ders-durum').hidden = !t; }
+  function dersDurum(t, tur) { var e = $('ders-durum'); e.textContent = t; e.hidden = !t; e.setAttribute('data-tur', tur || 'ipucu'); if (t) vurgula(e); } // yalnız göz için; ekran okuyucu duyurudan duyar
   function dersOzet() { return ders.bitti ? 'Öğrenelim: ders bitti.' : 'Öğrenelim, adım ' + (ders.i + 1) + ' / ' + ders.d.adimlar.length + '.'; }
   // Adımın tahtasını kurar (kur yoksa önceki adımın tahtasıyla sürer) ve yönergeyi söyler
   function dersKur(onEk, gecikme) {
@@ -64,7 +64,7 @@
     var sonra = atlandi ? 'Son adımı atladın.' : a.sonra || 'Güzel.'; // atlanan adımın sonucu ("oyun bitti, kazandın") olmamış şeyi söylemesin
     ders.i++;
     if (ders.i >= ders.d.adimlar.length) {
-      ders.bitti = true; dersDurum('');
+      ders.bitti = true; dersDurum(sonra, atlandi ? 'ipucu' : 'cozuldu');
       render();
       var t = sonra + ' ' + ders.d.son;
       log(t, false, 300);
@@ -73,6 +73,7 @@
       return;
     }
     dersKur(sonra, 300);
+    dersDurum(sonra, atlandi ? 'ipucu' : 'cozuldu'); // önceki adımın sonucu yeni yönergenin altında yeşil kutuda kalır
   }
   // Hamleden önce: derste beklenen hamle değilse uygulanmaz, ne yapılacağı söylenir
   function dersHamleUygun(move) {
@@ -85,10 +86,11 @@
       if (ok) return true;
       ders.ipucu++;
       sound('nope');
-      say((a.yanlis || 'Bu adımda başka bir hamle bekleniyor.') + (ders.ipucu > 1 && a.ipucu ? ' İpucu: ' + a.ipucu : ''));
+      var yt = (a.yanlis || 'Bu adımda başka bir hamle bekleniyor.') + (ders.ipucu > 1 && a.ipucu ? ' İpucu: ' + a.ipucu : '');
+      say(yt); dersDurum(yt, 'dikkat');
       return false;
     }
-    say('Önce şunu yap: ' + a.metin);
+    say('Önce şunu yap: ' + a.metin); dersDurum('Önce şunu yap: ' + a.metin, 'dikkat');
     return false;
   }
   function dersAyni(h, m) {

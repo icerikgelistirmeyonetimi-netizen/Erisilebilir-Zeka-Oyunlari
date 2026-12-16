@@ -41,11 +41,15 @@
     $('bulmaca-seviye').textContent = SEVIYE[b.n];
     $('bulmaca-seviye').className = 'seviye s' + b.n;
     $('bulmaca-gorev').textContent = gorev(b.n, b.tip) + '.';
-    $('bulmaca-kalan').textContent = b.durum === 'cozuldu' ? 'Çözdün.' : b.durum === 'olmadi' ? 'Bu denemede olmadı.' : 'Kalan adımın: ' + b.kalan;
+    var kt = b.durum === 'cozuldu' ? 'Çözdün.' : b.durum === 'olmadi' ? 'Bu denemede olmadı.' : 'Kalan adımın: ' + b.kalan;
+    if ($('bulmaca-kalan').textContent !== kt) { $('bulmaca-kalan').textContent = kt; vurgula($('bulmaca-kalan')); } // adım sayısı değişince göze çarpar
     $('bulmaca-not').textContent = bulmacaNot(b.tip);
     $('bulmaca-durum').hidden = !$('bulmaca-durum').textContent;
   }
-  function bulmacaDurumYaz(t) { $('bulmaca-durum').textContent = t; $('bulmaca-durum').hidden = !t; }
+  // Kutudaki geri bildirim türüne göre renk ve simge alır (olmadi, cozuldu, dikkat, ipucu); yeni yazı kısa bir parlamayla dikkat çeker.
+  // Ekran okuyucu bunu ayrıca duyurudan duyar; kutu yalnız gören çocuğun gözü içindir.
+  function vurgula(el) { el.classList.remove('vurgu'); void el.offsetWidth; el.classList.add('vurgu'); }
+  function bulmacaDurumYaz(t, tur) { var e = $('bulmaca-durum'); e.textContent = t; e.hidden = !t; e.setAttribute('data-tur', tur || 'ipucu'); if (t) vurgula(e); }
   // Başlangıç panelinde "Bulmaca çöz" düğmesi; kaç bulmaca olduğu ve hangi görevler bulunduğu
   function bulmacaGiris() {
     var v = bulmacaVar(cur.id);
@@ -99,7 +103,7 @@
       b.durum = 'cozuldu';
       var x = bulmacaKayit(cur.id); if (x.c.indexOf(b.i) < 0) x.c.push(b.i); if (x.a.indexOf(b.i) < 0) x.a.push(b.i);
       store('zo-bulmaca-' + cur.id, JSON.stringify(x));
-      bulmacaDurumYaz('');
+      bulmacaDurumYaz('Çözdün! Görev tamam. Sonraki bulmaca düğmesiyle devam edebilirsin.', 'cozuldu');
       if (!cur.over()) r.text = r.text.replace(/ Sıra [^.]*\.$/, '') + ' ' + gorev(b.n, b.tip, true).replace(/^En fazla \d adımda /, '').replace(/^\d adımda /, '').replace(/^./, function (h) { return h.toLocaleUpperCase('tr-TR'); }) + '.';
       return;
     }
@@ -112,7 +116,7 @@
       if (b.hata) neden += ' İlk yanlış hamlen ' + b.hata + '. adımdaydı.';
       r.text = r.text.replace(/ Sıra [^.]*\.$/, '') + ' Olmadı: ' + neden + ' Baştan dene düğmesiyle yeniden deneyebilirsin.'; // tahta kilitli: "Sıra bilgisayarda" denmez
       r.sound = 'nope';
-      bulmacaDurumYaz('Olmadı. ' + neden);
+      bulmacaDurumYaz('Olmadı. ' + neden + ' Baştan dene düğmesiyle yeniden deneyebilirsin.', 'olmadi');
       return;
     }
     if (cur.turn() === 0) r.text += ' Kalan adımın: ' + b.kalan + '.';
@@ -124,12 +128,12 @@
     var l = bulmaca.cz.kazandiranlar(cur.bulmacaDurum(), bulmaca.kalan), t;
     if (!l.length) { // yanlış bir hamleden sonra
       t = 'İpucu: Bu durumdan görev artık zorla yapılamıyor' + (bulmaca.hata ? '; ' + bulmaca.hata + '. adımdaki hamlen fırsatı kaçırdı' : '') + '. Kalan adımlarını oynayabilir ya da Baştan dene düğmesiyle yeniden başlayabilirsin.';
-      bulmacaDurumYaz(t); say(t, true); return;
+      bulmacaDurumYaz(t, 'dikkat'); say(t, true); return;
     }
     var tam = bulmaca.ipucu === moveCount;
     bulmaca.ipucu = moveCount;
     t = 'İpucu: ' + cur.ipucu(l[0], tam) + (tam ? '' : ' Hamlenin tamamı için İpucu düğmesine bir daha bas.');
-    bulmacaDurumYaz(t);
+    bulmacaDurumYaz(t, 'ipucu');
     say(t, true);
   }
   function bulmacaSonuc() {

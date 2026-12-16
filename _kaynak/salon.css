@@ -507,4 +507,65 @@
   }
   /* Bulmaca ve ders kutusunun düğmeleri satırı doldurur; farklı boyda yamalı görünmez */
   .bulmaca-dugmeler button { flex: 1 1 auto; justify-content: center; text-align: center; border-radius: 1.1rem; } /* çok satıra inen düğmede yazı yuvarlak köşeye binmesin */
+  /* ---------- Bulmaca ve ders geri bildirimi: türüne göre renk, simge ve kısa parlama (gören çocuk da fark etsin) ---------- */
+  .bulmaca-durum { position: relative; padding: .62rem .85rem .62rem 2.7rem; border-width: 3px; font-size: 1.05rem; line-height: 1.4; }
+  .bulmaca-durum::before { content: ""; position: absolute; left: .75rem; top: .66rem; width: 1.4rem; height: 1.4rem; background-color: currentColor;
+    -webkit-mask: var(--simge) center / contain no-repeat; mask: var(--simge) center / contain no-repeat; }
+  .bulmaca-durum[data-tur="ipucu"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9%2018h6M10%2021h4M12%203a6%206%200%200%200-3.6%2010.8c.6.5%201%201.2%201%202V16h5.2v-.2c0-.8.4-1.5%201-2A6%206%200%200%200%2012%203z'/%3E%3C/svg%3E"); }
+  .bulmaca-durum[data-tur="cozuldu"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4.5%2012.5l5%205L19.5%207'/%3E%3C/svg%3E"); background-color: #dcf5df; color: #10391b; border-color: #2f7d3a; }
+  .bulmaca-durum[data-tur="olmadi"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M6.5%206.5l11%2011M17.5%206.5l-11%2011'/%3E%3C/svg%3E"); background-color: #ffe3dc; color: #5a1408; border-color: #b3261e; }
+  .bulmaca-durum[data-tur="dikkat"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%203.8%2022%2020.5H2z'/%3E%3Cpath%20d='M12%209.5v5.2M12%2017.6v.1'/%3E%3C/svg%3E"); background-color: #fff1c7; color: #432b00; border-color: #9a6200; }
+  html.dark .bulmaca-durum[data-tur="cozuldu"] { background-color: #1d4236; color: #e2fbe4; border-color: #a6f0a4; }
+  html.dark .bulmaca-durum[data-tur="olmadi"] { background-color: #4d211b; color: #ffe3dc; border-color: #ff9c8a; }
+  html.dark .bulmaca-durum[data-tur="dikkat"] { background-color: #4a3b14; color: #fff3cf; border-color: #ffd166; }
+  html.hc .bulmaca-durum[data-tur] { background-color: #000000; color: #ffffff; }
+  html.hc .bulmaca-durum[data-tur="ipucu"] { border-color: #ffd84d; } html.hc .bulmaca-durum[data-tur="ipucu"]::before { background-color: #ffd84d; }
+  html.hc .bulmaca-durum[data-tur="cozuldu"] { border-color: #7dff9a; } html.hc .bulmaca-durum[data-tur="cozuldu"]::before { background-color: #7dff9a; }
+  html.hc .bulmaca-durum[data-tur="olmadi"] { border-color: #ff9a8a; } html.hc .bulmaca-durum[data-tur="olmadi"]::before { background-color: #ff9a8a; }
+  html.hc .bulmaca-durum[data-tur="dikkat"] { border-color: #ffd84d; } html.hc .bulmaca-durum[data-tur="dikkat"]::before { background-color: #ffd84d; }
+  @media (forced-colors: active) { .bulmaca-durum::before { forced-color-adjust: none; background-color: CanvasText; } }
+  /* Kutunun sol şeridi de sonucun rengini alır */
+  .bulmaca-kutu:has(.bulmaca-durum[data-tur="cozuldu"]:not([hidden])) { border-left-color: #2f7d3a; }
+  .bulmaca-kutu:has(.bulmaca-durum[data-tur="olmadi"]:not([hidden])) { border-left-color: #b3261e; }
+  html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="cozuldu"]:not([hidden])) { border-left-color: #a6f0a4; }
+  html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="olmadi"]:not([hidden])) { border-left-color: #ff9c8a; }
+  /* Kalan adım: küçük bir rozet; sayı değişince parlar */
+  .bulmaca-kalan { display: inline-block; margin: .35rem 0 0; padding: .12rem .7rem .16rem; border-radius: 999px; border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); }
+  html.hc .bulmaca-kalan { background-color: #000000; color: #ffffff; border-color: #ffffff; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.hareketsiz) .vurgu { animation: zo-vurgu .9s ease-out 2; }
+    @keyframes zo-vurgu { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 .55rem transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  }
+
+  /* ---------- Geniş ekranda oyuncular tahtanın iki yanında: Sen solda, Bilgisayar sağda (kare tahtalı oyunlar) ----------
+     Yer yetmezse (dar ekran, büyük yazı, kare ekran) eski düzen sürer: iki kart sağ sütunda alt alta. Kartlar odaklanmaz; okuma sırası değişmez. */
+  @media (min-aspect-ratio: 3/2) {
+    @container zo-main (min-width: 74rem) {
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) #game-view {
+        grid-template-columns: clamp(14rem, 16vw, 19rem) minmax(0, 1fr) var(--side); grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas: "p0 board p1" ". board side";
+      }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players { display: contents; }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players > .player { align-self: start; margin-top: .75rem; }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players > .player:nth-child(1) { grid-area: p0; }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players > .player:nth-child(2) { grid-area: p1; }
+    }
+  }
+
+  /* ---------- Robot kartındaki "Değiştir" düğmesi: bütün kart tıklanır; görünen işaret adın altında kendi satırındadır ---------- */
+  .player .rakip-degis { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; box-shadow: none; cursor: pointer; }
+  .player .rakip-degis:hover { background-color: color-mix(in srgb, var(--info-bg) 30%, transparent); }
+  .player .rakip-degis:focus-visible { outline: 4px solid #ffd447; outline-offset: 3px; box-shadow: 0 0 0 3px #0e1c23; }
+  .rd-isaret { display: inline-flex; align-self: flex-start; align-items: center; gap: .3rem; margin-top: .32rem; padding: .1rem .6rem .12rem .45rem; border-radius: 999px;
+    border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); font-size: .86rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .rd-isaret svg { width: 1.15em; height: 1.15em; flex: none; }
+  .player:has(> .rakip-degis:hover) .rd-isaret { border-color: var(--info-text); }
+  .player:has(> .rakip-degis[hidden]) .rd-isaret { display: none; }
+  html.hc .player .rakip-degis:hover { background-color: #242424; } html.hc .rd-isaret { background-color: #000000; color: #ffffff; border-color: #ffd84d; } html.hc .rd-isaret svg { color: #ffd84d; }
+  @media (forced-colors: active) { .rd-isaret { border-color: CanvasText; } .player .rakip-degis:focus-visible { outline-color: Highlight; } }
+
+  /* ---------- 3B tahtaların süs taşması (gölge, kenar payı) kaydırma çubuğu açmaz ----------
+     Taşma sayfanın kenarını geçince yatay çubuk açılıyor, tahta alçalıp daralıyor, 3B resim eski ölçüde kalıp çukurlar halkalardan kayıyordu.
+     Tahta alanı yatayda kırpılır; odak çerçevesi ve gölge için kenarda küçük pay kalır. */
+  html:is([data-game="mangala"], [data-game="reversi"], [data-game="dama"], [data-game="dokuztas"]) .board-area { overflow-x: clip; overflow-clip-margin: .6rem; }
 

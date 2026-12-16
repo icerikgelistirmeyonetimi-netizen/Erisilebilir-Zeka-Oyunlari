@@ -1848,6 +1848,67 @@
   }
   /* Bulmaca ve ders kutusunun düğmeleri satırı doldurur; farklı boyda yamalı görünmez */
   .bulmaca-dugmeler button { flex: 1 1 auto; justify-content: center; text-align: center; border-radius: 1.1rem; } /* çok satıra inen düğmede yazı yuvarlak köşeye binmesin */
+  /* ---------- Bulmaca ve ders geri bildirimi: türüne göre renk, simge ve kısa parlama (gören çocuk da fark etsin) ---------- */
+  .bulmaca-durum { position: relative; padding: .62rem .85rem .62rem 2.7rem; border-width: 3px; font-size: 1.05rem; line-height: 1.4; }
+  .bulmaca-durum::before { content: ""; position: absolute; left: .75rem; top: .66rem; width: 1.4rem; height: 1.4rem; background-color: currentColor;
+    -webkit-mask: var(--simge) center / contain no-repeat; mask: var(--simge) center / contain no-repeat; }
+  .bulmaca-durum[data-tur="ipucu"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9%2018h6M10%2021h4M12%203a6%206%200%200%200-3.6%2010.8c.6.5%201%201.2%201%202V16h5.2v-.2c0-.8.4-1.5%201-2A6%206%200%200%200%2012%203z'/%3E%3C/svg%3E"); }
+  .bulmaca-durum[data-tur="cozuldu"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4.5%2012.5l5%205L19.5%207'/%3E%3C/svg%3E"); background-color: #dcf5df; color: #10391b; border-color: #2f7d3a; }
+  .bulmaca-durum[data-tur="olmadi"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M6.5%206.5l11%2011M17.5%206.5l-11%2011'/%3E%3C/svg%3E"); background-color: #ffe3dc; color: #5a1408; border-color: #b3261e; }
+  .bulmaca-durum[data-tur="dikkat"] { --simge: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2.6'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%203.8%2022%2020.5H2z'/%3E%3Cpath%20d='M12%209.5v5.2M12%2017.6v.1'/%3E%3C/svg%3E"); background-color: #fff1c7; color: #432b00; border-color: #9a6200; }
+  html.dark .bulmaca-durum[data-tur="cozuldu"] { background-color: #1d4236; color: #e2fbe4; border-color: #a6f0a4; }
+  html.dark .bulmaca-durum[data-tur="olmadi"] { background-color: #4d211b; color: #ffe3dc; border-color: #ff9c8a; }
+  html.dark .bulmaca-durum[data-tur="dikkat"] { background-color: #4a3b14; color: #fff3cf; border-color: #ffd166; }
+  html.hc .bulmaca-durum[data-tur] { background-color: #000000; color: #ffffff; }
+  html.hc .bulmaca-durum[data-tur="ipucu"] { border-color: #ffd84d; } html.hc .bulmaca-durum[data-tur="ipucu"]::before { background-color: #ffd84d; }
+  html.hc .bulmaca-durum[data-tur="cozuldu"] { border-color: #7dff9a; } html.hc .bulmaca-durum[data-tur="cozuldu"]::before { background-color: #7dff9a; }
+  html.hc .bulmaca-durum[data-tur="olmadi"] { border-color: #ff9a8a; } html.hc .bulmaca-durum[data-tur="olmadi"]::before { background-color: #ff9a8a; }
+  html.hc .bulmaca-durum[data-tur="dikkat"] { border-color: #ffd84d; } html.hc .bulmaca-durum[data-tur="dikkat"]::before { background-color: #ffd84d; }
+  @media (forced-colors: active) { .bulmaca-durum::before { forced-color-adjust: none; background-color: CanvasText; } }
+  /* Kutunun sol şeridi de sonucun rengini alır */
+  .bulmaca-kutu:has(.bulmaca-durum[data-tur="cozuldu"]:not([hidden])) { border-left-color: #2f7d3a; }
+  .bulmaca-kutu:has(.bulmaca-durum[data-tur="olmadi"]:not([hidden])) { border-left-color: #b3261e; }
+  html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="cozuldu"]:not([hidden])) { border-left-color: #a6f0a4; }
+  html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="olmadi"]:not([hidden])) { border-left-color: #ff9c8a; }
+  /* Kalan adım: küçük bir rozet; sayı değişince parlar */
+  .bulmaca-kalan { display: inline-block; margin: .35rem 0 0; padding: .12rem .7rem .16rem; border-radius: 999px; border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); }
+  html.hc .bulmaca-kalan { background-color: #000000; color: #ffffff; border-color: #ffffff; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.hareketsiz) .vurgu { animation: zo-vurgu .9s ease-out 2; }
+    @keyframes zo-vurgu { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 .55rem transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  }
+
+  /* ---------- Geniş ekranda oyuncular tahtanın iki yanında: Sen solda, Bilgisayar sağda (kare tahtalı oyunlar) ----------
+     Yer yetmezse (dar ekran, büyük yazı, kare ekran) eski düzen sürer: iki kart sağ sütunda alt alta. Kartlar odaklanmaz; okuma sırası değişmez. */
+  @media (min-aspect-ratio: 3/2) {
+    @container zo-main (min-width: 74rem) {
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) #game-view {
+        grid-template-columns: clamp(14rem, 16vw, 19rem) minmax(0, 1fr) var(--side); grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas: "p0 board p1" ". board side";
+      }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players { display: contents; }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players > .player { align-self: start; margin-top: .75rem; }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players > .player:nth-child(1) { grid-area: p0; }
+      html.stage:is([data-game="reversi"], [data-game="dama"], [data-game="dokuztas"], [data-game="xox"]) .players > .player:nth-child(2) { grid-area: p1; }
+    }
+  }
+
+  /* ---------- Robot kartındaki "Değiştir" düğmesi: bütün kart tıklanır; görünen işaret adın altında kendi satırındadır ---------- */
+  .player .rakip-degis { position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; box-shadow: none; cursor: pointer; }
+  .player .rakip-degis:hover { background-color: color-mix(in srgb, var(--info-bg) 30%, transparent); }
+  .player .rakip-degis:focus-visible { outline: 4px solid #ffd447; outline-offset: 3px; box-shadow: 0 0 0 3px #0e1c23; }
+  .rd-isaret { display: inline-flex; align-self: flex-start; align-items: center; gap: .3rem; margin-top: .32rem; padding: .1rem .6rem .12rem .45rem; border-radius: 999px;
+    border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); font-size: .86rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .rd-isaret svg { width: 1.15em; height: 1.15em; flex: none; }
+  .player:has(> .rakip-degis:hover) .rd-isaret { border-color: var(--info-text); }
+  .player:has(> .rakip-degis[hidden]) .rd-isaret { display: none; }
+  html.hc .player .rakip-degis:hover { background-color: #242424; } html.hc .rd-isaret { background-color: #000000; color: #ffffff; border-color: #ffd84d; } html.hc .rd-isaret svg { color: #ffd84d; }
+  @media (forced-colors: active) { .rd-isaret { border-color: CanvasText; } .player .rakip-degis:focus-visible { outline-color: Highlight; } }
+
+  /* ---------- 3B tahtaların süs taşması (gölge, kenar payı) kaydırma çubuğu açmaz ----------
+     Taşma sayfanın kenarını geçince yatay çubuk açılıyor, tahta alçalıp daralıyor, 3B resim eski ölçüde kalıp çukurlar halkalardan kayıyordu.
+     Tahta alanı yatayda kırpılır; odak çerçevesi ve gölge için kenarda küçük pay kalır. */
+  html:is([data-game="mangala"], [data-game="reversi"], [data-game="dama"], [data-game="dokuztas"]) .board-area { overflow-x: clip; overflow-clip-margin: .6rem; }
 
 </style>
 <script>
@@ -1860,7 +1921,7 @@
     // Eski sürümde yalnızca "yüksek kontrast" kutusu vardı; o tercih korunur.
     t = localStorage.getItem('zo-theme') || (localStorage.getItem('zo-contrast') === '1' ? 'hc' : 'salon');
   } catch (e) {}
-  // Seçim yapılmadıysa sayfanın kendi renkleri (koyu) gelir; cihaz "daha fazla kontrast" istiyorsa yüksek kontrast gelir.
+  // Seçim yapılmadıysa açık renkler gelir (kullanıcı kararı, 2026-12-16); cihaz "daha fazla kontrast" istiyorsa yüksek kontrast gelir.
   // Renk düzeni: 'light' açık, 'dark' koyu, 'hc' yüksek kontrast. 'auto' cihazın ayarına uyar: cihaz koyu görünümdeyse koyu,
   // "daha fazla kontrast" istiyorsa yüksek kontrast, değilse açık. Windows'un kendi yüksek karşıtlık teması açıksa
   // renkleri zaten tarayıcı değiştirir; o durumda buradan yüksek kontrast seçilmez.
@@ -1868,7 +1929,7 @@
   var mqDark = mq('(prefers-color-scheme: dark)'), mqMore = mq('(prefers-contrast: more) and (forced-colors: none)');
   window.zoTheme = function (name) {
     if (name) t = name;
-    var eff = t === 'light' || t === 'dark' || t === 'hc' ? t : t === 'salon' ? (mqMore && mqMore.matches ? 'hc' : 'dark') : (mqMore && mqMore.matches ? 'hc' : mqDark && mqDark.matches ? 'dark' : 'light');
+    var eff = t === 'light' || t === 'dark' || t === 'hc' ? t : t === 'salon' ? (mqMore && mqMore.matches ? 'hc' : 'light') : (mqMore && mqMore.matches ? 'hc' : mqDark && mqDark.matches ? 'dark' : 'light');
     d.classList.toggle('hc', eff === 'hc');
     d.classList.toggle('dark', eff === 'dark');
     return eff;
@@ -1975,7 +2036,7 @@
   <section id="game-view" aria-labelledby="board-heading" hidden>
     <h2 id="board-heading" class="sr-only">Tahta</h2>
     <p id="status-line" class="sr-only"><strong id="turn-text"></strong> <span id="score-text"></span></p>
-    <div class="players" id="players" aria-hidden="true"></div>
+    <div class="players" id="players"></div>
     <div class="board-area"><div role="application" id="board-app"></div></div>
     <div class="side">
       <section id="ders-kutu" class="side-card bulmaca-kutu ders-kutu" aria-labelledby="ders-ust" hidden>
@@ -2052,8 +2113,8 @@
         <div>
           <label for="set-theme">Renk düzeni</label>
           <select id="set-theme">
-            <option value="dark">Koyu renkler</option>
             <option value="light">Beyaz (açık renkler)</option>
+            <option value="dark">Koyu renkler</option>
             <option value="auto">Cihazın ayarına uy</option>
             <option value="hc">Yüksek kontrast</option>
           </select>
@@ -4077,7 +4138,10 @@ var Shell = (function () {
     box.innerHTML = ''; playerEls = [];
     [0, 1].forEach(function () {
       var d = document.createElement('div');
-      d.innerHTML = '<span class="avatar"></span><span class="pinfo"><span class="pname"></span><span class="pstat"></span></span><span class="pbadge"></span>';
+      d.innerHTML = '<span class="avatar" aria-hidden="true"></span><span class="pinfo" aria-hidden="true"><span class="pname"></span><span class="pstat"></span></span><span class="pbadge" aria-hidden="true"></span>' +
+        (playerEls.length ? '<button type="button" class="rakip-degis"><span class="sr-only rd-ad"></span></button>' : '');
+      // Görünen işaret adın altında, kendi satırında durur: ad sıkışıp sözcük ortasından bölünmez (tıklama bütün kartta, düğmenin üstünde)
+      if (playerEls.length) d.querySelector('.pinfo').insertAdjacentHTML('beforeend', '<span class="rd-isaret"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span>');
       box.appendChild(d); playerEls.push(d);
     });
   }
@@ -4096,6 +4160,8 @@ var Shell = (function () {
       d.querySelector('.pbadge').innerHTML = over ? (w === p ? (bulmaca ? 'Çözdü' : 'Kazandı') : w === -1 ? 'Berabere' : '')
         : !active ? '' : busy && ai && p === 1 ? 'Düşünüyor<span class="think"><i></i><i></i><i></i></span>' : x.you ? 'Sıra sende' : 'Sırada';
     });
+    var rb = playerEls[1] && playerEls[1].querySelector('.rakip-degis');
+    if (rb) { rb.hidden = !!(bulmaca || ders); rb.querySelector('.rd-ad').textContent = 'Rakibi değiştir, şu an ' + (ai ? 'bilgisayar' : 'iki kişilik oyun'); }
     if (window.zoYuz) window.zoYuz.guncelle(playerEls, { ai: ai, sira: t, mesgul: busy, bitti: over });
     if (window.zoMangala && cur.id === 'mangala') window.zoMangala.goster(null);
     var note = cur.note ? cur.note() : '';
@@ -4203,6 +4269,15 @@ var Shell = (function () {
   }
   // Yeni oyun başlar ve odak doğrudan tahtaya gider. Bu oyunda ilk kez açılıyorsa
   // açılış duyurusuna tahtada nasıl gezileceği de eklenir.
+  // Robot kartındaki Değiştir düğmesi: rakip bilgisayar ↔ iki kişi. Ayar saklanır, yeni oyun başlar, odak tahtaya gider.
+  function rakipDegistir() {
+    if (bulmaca || ders) return;
+    var yeni = cfg.mode === 'ai' ? '2p' : 'ai', ad = yeni === 'ai' ? 'Bilgisayara karşı' : 'İki kişilik';
+    var yap = function () { document.querySelector('input[name=mode][value="' + yeni + '"]').checked = true; updateStarterOptions(); saveSettings(); startNewAndFocus(); };
+    if (gameInProgress()) confirmThen('Rakibi değiştir', 'Süren oyun silinecek. ' + ad + ' yeni oyun başlatılsın mı?', 'Evet, değiştir', yap);
+    else yap();
+  }
+  $('players').addEventListener('click', function (e) { if (e.target.closest('.rakip-degis')) rakipDegistir(); });
   function startNewAndFocus() {
     var first = !boardIntro;
     boardIntro = true;
@@ -4265,11 +4340,15 @@ var Shell = (function () {
     $('bulmaca-seviye').textContent = SEVIYE[b.n];
     $('bulmaca-seviye').className = 'seviye s' + b.n;
     $('bulmaca-gorev').textContent = gorev(b.n, b.tip) + '.';
-    $('bulmaca-kalan').textContent = b.durum === 'cozuldu' ? 'Çözdün.' : b.durum === 'olmadi' ? 'Bu denemede olmadı.' : 'Kalan adımın: ' + b.kalan;
+    var kt = b.durum === 'cozuldu' ? 'Çözdün.' : b.durum === 'olmadi' ? 'Bu denemede olmadı.' : 'Kalan adımın: ' + b.kalan;
+    if ($('bulmaca-kalan').textContent !== kt) { $('bulmaca-kalan').textContent = kt; vurgula($('bulmaca-kalan')); } // adım sayısı değişince göze çarpar
     $('bulmaca-not').textContent = bulmacaNot(b.tip);
     $('bulmaca-durum').hidden = !$('bulmaca-durum').textContent;
   }
-  function bulmacaDurumYaz(t) { $('bulmaca-durum').textContent = t; $('bulmaca-durum').hidden = !t; }
+  // Kutudaki geri bildirim türüne göre renk ve simge alır (olmadi, cozuldu, dikkat, ipucu); yeni yazı kısa bir parlamayla dikkat çeker.
+  // Ekran okuyucu bunu ayrıca duyurudan duyar; kutu yalnız gören çocuğun gözü içindir.
+  function vurgula(el) { el.classList.remove('vurgu'); void el.offsetWidth; el.classList.add('vurgu'); }
+  function bulmacaDurumYaz(t, tur) { var e = $('bulmaca-durum'); e.textContent = t; e.hidden = !t; e.setAttribute('data-tur', tur || 'ipucu'); if (t) vurgula(e); }
   // Başlangıç panelinde "Bulmaca çöz" düğmesi; kaç bulmaca olduğu ve hangi görevler bulunduğu
   function bulmacaGiris() {
     var v = bulmacaVar(cur.id);
@@ -4323,14 +4402,14 @@ var Shell = (function () {
       b.durum = 'cozuldu';
       var x = bulmacaKayit(cur.id); if (x.c.indexOf(b.i) < 0) x.c.push(b.i); if (x.a.indexOf(b.i) < 0) x.a.push(b.i);
       store('zo-bulmaca-' + cur.id, JSON.stringify(x));
-      bulmacaDurumYaz('');
+      bulmacaDurumYaz('Çözdün! Görev tamam. Sonraki bulmaca düğmesiyle devam edebilirsin.', 'cozuldu');
       if (!cur.over()) r.text = r.text.replace(/ Sıra [^.]*\.$/, '') + ' ' + gorev(b.n, b.tip, true).replace(/^En fazla \d adımda /, '').replace(/^\d adımda /, '').replace(/^./, function (h) { return h.toLocaleUpperCase('tr-TR'); }) + '.';
       return;
     }
     // İlk yanlış hamle: bundan sonra bilgisayar görevi engelleyebilir. Hemen söylenmez; oyuncu adımlarının hepsini oynar.
     if (kim === 0 && !b.hata && !cur.over() && !b.cz.W(t, b.kalan)) {
       b.hata = b.n - once + 1;
-      if ($('set-bulmaca-uyar').checked) { var uy = 'Dikkat: bu hamleden sonra görev artık zorla yapılamıyor. İstersen devam et ya da Baştan dene düğmesine bas.'; r.text += ' ' + uy; bulmacaDurumYaz(uy); }
+      if ($('set-bulmaca-uyar').checked) { var uy = 'Dikkat: bu hamleden sonra görev artık zorla yapılamıyor. İstersen devam et ya da Baştan dene düğmesine bas.'; r.text += ' ' + uy; bulmacaDurumYaz(uy, 'dikkat'); }
     }
     // Deneme biter: oyun bittiyse, adımlar bittiyse ya da (görevin oyuncunun sırasından sonra sayıldığı türde) son adım oynandıysa
     if (cur.over() || (cur.turn() === 0 && b.kalan <= 0) || (kim === 0 && b.kalan <= 0 && b.cz.nokta() === 'ben' && !b.cz.ayniSira(t))) {
@@ -4339,7 +4418,7 @@ var Shell = (function () {
       if (b.hata) neden += ' İlk yanlış hamlen ' + b.hata + '. adımdaydı.';
       r.text = r.text.replace(/ Sıra [^.]*\.$/, '') + ' Olmadı: ' + neden + ' Baştan dene düğmesiyle yeniden deneyebilirsin.'; // tahta kilitli: "Sıra bilgisayarda" denmez
       r.sound = 'nope';
-      bulmacaDurumYaz('Olmadı. ' + neden);
+      bulmacaDurumYaz('Olmadı. ' + neden + ' Baştan dene düğmesiyle yeniden deneyebilirsin.', 'olmadi');
       return;
     }
     if (cur.turn() === 0) r.text += ' Kalan adımın: ' + b.kalan + '.';
@@ -4351,12 +4430,12 @@ var Shell = (function () {
     var l = bulmaca.cz.kazandiranlar(cur.bulmacaDurum(), bulmaca.kalan), t;
     if (!l.length) { // yanlış bir hamleden sonra
       t = 'İpucu: Bu durumdan görev artık zorla yapılamıyor' + (bulmaca.hata ? '; ' + bulmaca.hata + '. adımdaki hamlen fırsatı kaçırdı' : '') + '. Kalan adımlarını oynayabilir ya da Baştan dene düğmesiyle yeniden başlayabilirsin.';
-      bulmacaDurumYaz(t); say(t, true); return;
+      bulmacaDurumYaz(t, 'dikkat'); say(t, true); return;
     }
     var tam = bulmaca.ipucu === moveCount;
     bulmaca.ipucu = moveCount;
     t = 'İpucu: ' + cur.ipucu(l[0], tam) + (tam ? '' : ' Hamlenin tamamı için İpucu düğmesine bir daha bas.');
-    bulmacaDurumYaz(t);
+    bulmacaDurumYaz(t, 'ipucu');
     say(t, true);
   }
   function bulmacaSonuc() {
@@ -4388,7 +4467,7 @@ var Shell = (function () {
     $('ders-atla').hidden = !!ders.bitti;
     $('ders-bulmaca').hidden = !bulmacaVar(cur.id);
   }
-  function dersDurum(t) { $('ders-durum').textContent = t; $('ders-durum').hidden = !t; }
+  function dersDurum(t, tur) { var e = $('ders-durum'); e.textContent = t; e.hidden = !t; e.setAttribute('data-tur', tur || 'ipucu'); if (t) vurgula(e); } // yalnız göz için; ekran okuyucu duyurudan duyar
   function dersOzet() { return ders.bitti ? 'Öğrenelim: ders bitti.' : 'Öğrenelim, adım ' + (ders.i + 1) + ' / ' + ders.d.adimlar.length + '.'; }
   // Adımın tahtasını kurar (kur yoksa önceki adımın tahtasıyla sürer) ve yönergeyi söyler
   function dersKur(onEk, gecikme) {
@@ -4430,7 +4509,7 @@ var Shell = (function () {
     var sonra = atlandi ? 'Son adımı atladın.' : a.sonra || 'Güzel.'; // atlanan adımın sonucu ("oyun bitti, kazandın") olmamış şeyi söylemesin
     ders.i++;
     if (ders.i >= ders.d.adimlar.length) {
-      ders.bitti = true; dersDurum('');
+      ders.bitti = true; dersDurum(sonra, atlandi ? 'ipucu' : 'cozuldu');
       render();
       var t = sonra + ' ' + ders.d.son;
       log(t, false, 300);
@@ -4439,6 +4518,7 @@ var Shell = (function () {
       return;
     }
     dersKur(sonra, 300);
+    dersDurum(sonra, atlandi ? 'ipucu' : 'cozuldu'); // önceki adımın sonucu yeni yönergenin altında yeşil kutuda kalır
   }
   // Hamleden önce: derste beklenen hamle değilse uygulanmaz, ne yapılacağı söylenir
   function dersHamleUygun(move) {
@@ -4451,10 +4531,11 @@ var Shell = (function () {
       if (ok) return true;
       ders.ipucu++;
       sound('nope');
-      say((a.yanlis || 'Bu adımda başka bir hamle bekleniyor.') + (ders.ipucu > 1 && a.ipucu ? ' İpucu: ' + a.ipucu : ''));
+      var yt = (a.yanlis || 'Bu adımda başka bir hamle bekleniyor.') + (ders.ipucu > 1 && a.ipucu ? ' İpucu: ' + a.ipucu : '');
+      say(yt); dersDurum(yt, 'dikkat');
       return false;
     }
-    say('Önce şunu yap: ' + a.metin);
+    say('Önce şunu yap: ' + a.metin); dersDurum('Önce şunu yap: ' + a.metin, 'dikkat');
     return false;
   }
   function dersAyni(h, m) {
@@ -4785,7 +4866,7 @@ var Shell = (function () {
     updateIntro();
   });
   $('set-sound').checked = stored('zo-sound') !== '0';
-  var themePref = stored('zo-theme') || (stored('zo-contrast') === '1' ? 'hc' : document.documentElement.classList.contains('hc') ? 'hc' : 'dark');
+  var themePref = stored('zo-theme') || (stored('zo-contrast') === '1' ? 'hc' : document.documentElement.classList.contains('hc') ? 'hc' : 'light');
   $('set-theme').value = themePref === 'light' || themePref === 'dark' || themePref === 'hc' ? themePref : 'auto';
   $('set-verbose').checked = stored('zo-verbose') !== '0';
   $('set-rehber').checked = stored('zo-rehber') === '1';

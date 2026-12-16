@@ -32,7 +32,8 @@ const COLLECT = `(function(){
     if((cs.overflowX==='hidden'||cs.overflowX==='clip')&&el.scrollWidth-el.clientWidth>1&&el.textContent.trim())clipped.push(desc(el)+' genişlik '+el.scrollWidth+'>'+el.clientWidth);
     if((cs.overflowY==='hidden'||cs.overflowY==='clip')&&el.scrollHeight-el.clientHeight>1&&el.textContent.trim())clipped.push(desc(el)+' yükseklik '+el.scrollHeight+'>'+el.clientHeight);});
   [].slice.call(document.querySelectorAll('button')).forEach(function(b){if(dlg&&!dlg.contains(b))return;if(!chainVisible(b))return;var br=b.getBoundingClientRect();var w2=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),t;while(t=w2.nextNode()){if(!t.nodeValue.trim()||!chainVisible(t.parentElement)||t.parentElement.closest('svg'))continue;var rg=document.createRange();rg.selectNodeContents(t);var q=rg.getBoundingClientRect();if(q.width<1)continue;if(q.left<br.left-1.5||q.right>br.right+1.5)clipped.push(desc(b)+' yazı düğmeden taşıyor: "'+t.nodeValue.trim().slice(0,20)+'" '+Math.round(q.left-br.left)+'/'+Math.round(br.right-q.right));var fs2=parseFloat(getComputedStyle(t.parentElement).fontSize),cy=(q.top+q.bottom)/2;if(cy-fs2*0.36<br.top-1.5||cy+fs2*0.36>br.bottom+1.5)clipped.push(desc(b)+' yazı düğmeden dikey taşıyor: "'+t.nodeValue.trim().slice(0,20)+'"');}});
-  return {partial:partial,texts:texts,pseudo:pseudo,controls:controls,clipped:clipped,vw:innerWidth,vh:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,stage:document.documentElement.classList.contains('stage'),cls:document.documentElement.className};
+  var mn=document.querySelector('main'),mx=mn&&/auto|scroll/.test(getComputedStyle(mn).overflowX)?mn.scrollWidth-mn.clientWidth:0; // orta bölümün kendi yatay kaydırması (geniş düzende sayfa kaymaz, main kayar)
+  return {mx:mx,partial:partial,texts:texts,pseudo:pseudo,controls:controls,clipped:clipped,vw:innerWidth,vh:innerHeight,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,stage:document.documentElement.classList.contains('stage'),cls:document.documentElement.className};
 })()`;
 const HIDE = `(function(){var s=document.createElement('style');s.id='zz-hide';s.textContent='*,*::before,*::after{-webkit-text-fill-color:transparent !important;text-shadow:none !important;caret-color:transparent !important}';document.head.appendChild(s);})()`;
 const SHOW = `(function(){var s=document.getElementById('zz-hide');if(s)s.remove();})()`;
@@ -121,6 +122,7 @@ async function measure(page, label, res, inject) {
   }
   if (d.partial) res.note.push(label + ' | kaydırma yüzünden yarım görünen yazı parçası: ' + d.partial);
   if (d.sw > d.vw + 1) res.fail.push(`${label} | YATAY KAYDIRMA ${d.sw} > ${d.vw}`);
+  if (d.mx > 1) res.fail.push(`${label} | YATAY KAYDIRMA (orta bölüm) ${d.mx} piksel taşıyor`);
   d.clipped.forEach((c) => res.fail.push(`${label} | KESİLEN ${c}`));
   res.count.text += nText; res.count.ctl += nCtl; res.count.state++;
   res.worst.push(`${label}: en düşük yazı kontrastı ${worst.c.toFixed(2)} (${worst.sel || ''} "${worst.text || ''}")`);
