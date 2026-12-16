@@ -57,7 +57,8 @@ export class Kahraman {
     this.d = { k, x: w - sag * k, y: h - 392 * k }; return true;
   }
   ciz() {
-    if (!this.d) return; const g = this.tuval.getContext('2d'), { k, x, y } = this.d;
+    if (!this.d || !this.kisi) return; // resimler yüklenmeden (hazirla bitmeden) boyut değişirse çizilecek bir şey yoktur
+    const g = this.tuval.getContext('2d'), { k, x, y } = this.d;
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.tuval.width, this.tuval.height); g.setTransform(k, 0, 0, k, x, y); g.imageSmoothingQuality = 'high';
     const kat = (ad, Y) => { const q = YER[ad], im = this.r[ad]; if (im) g.drawImage(im, q.x * Y[0] + Y[1], q.y * Y[2] + Y[3], q.w * Y[0], q.h * Y[2]); };
     const raf = YER.raf; g.drawImage(this.r.raf, 1494, (raf.y - 489) * .5 + 287, 1600 - 1494, raf.h * .5);
