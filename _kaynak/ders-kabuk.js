@@ -20,7 +20,7 @@
     $('ders-bitis').hidden = !ders.bitti;
     $('ders-geri').hidden = ders.bitti || !dersAdimi() || dersAdimi().kur !== undefined; // bölümün ilk adımında baştan başlatacak bir şey yok
     $('ders-atla').hidden = !!ders.bitti;
-    $('ders-bulmaca').hidden = !bulmacaVar(cur.id);
+    $('ders-bulmaca').hidden = !bulmacaVar(cur.id); $('ders-bulmaca').textContent = cur.title + ' bulmacaları';
   }
   function dersDurum(t, tur) { var e = $('ders-durum'); e.textContent = t; e.hidden = !t; e.setAttribute('data-tur', tur || 'ipucu'); if (t) vurgula(e); } // yalnız göz için; ekran okuyucu duyurudan duyar
   function dersOzet() { return ders.bitti ? 'Öğrenelim: ders bitti.' : 'Öğrenelim, adım ' + (ders.i + 1) + ' / ' + ders.d.adimlar.length + '.'; }

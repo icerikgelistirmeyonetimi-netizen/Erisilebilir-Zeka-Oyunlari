@@ -1871,7 +1871,7 @@
   html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="cozuldu"]:not([hidden])) { border-left-color: #a6f0a4; }
   html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="olmadi"]:not([hidden])) { border-left-color: #ff9c8a; }
   /* Kalan adım: küçük bir rozet; sayı değişince parlar */
-  .bulmaca-kalan { display: inline-block; margin: .35rem 0 0; padding: .12rem .7rem .16rem; border-radius: 999px; border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); }
+  .bulmaca-kalan { display: inline-block; max-width: 100%; margin: .35rem 0 0; padding: .12rem .7rem .16rem; border-radius: .8rem; border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); }
   html.hc .bulmaca-kalan { background-color: #000000; color: #ffffff; border-color: #ffffff; }
   @media (prefers-reduced-motion: no-preference) {
     html:not(.hareketsiz) .vurgu { animation: zo-vurgu .9s ease-out 2; }
@@ -1912,6 +1912,7 @@
 
   /* Alt satır: seviye (oyun başında düğme) ve "Değiştir" işareti. Satır kartı kaplayan düğmenin üstündedir; yalnız seviye düğmesi tıklanır, gerisi alttaki düğmeye geçer. */
   .p-alt { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .32rem; pointer-events: none; }
+  .player:has(> .p-alt) { flex-wrap: wrap; } .player > .p-alt { flex: 1 0 100%; min-width: 0; margin-top: .45rem; } .p-alt > * { flex-shrink: 0; max-width: 100%; }
   /* Üç rozet aynı boyda; seviye düğmesi dokunma hedefi en az 24 piksel */
   .p-alt .seviye, .p-alt .pseviye-btn.seviye, .p-alt .rd-isaret { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 1.62rem; margin: 0; padding: 0 .6rem; font-size: .84rem; line-height: 1.2; border-width: 2px; min-width: 0; }
   .p-alt .pseviye-btn { pointer-events: auto; display: inline-flex; align-items: center; gap: .2rem; margin: 0; font-family: inherit; font-weight: 800; cursor: pointer; box-shadow: none; }
@@ -2019,7 +2020,7 @@
     <img class="hero-img" id="hero-img" alt="" decoding="async">
     <canvas id="hero-3b"></canvas>
   </div>
-  <button type="button" id="btn-hareket" class="hareket-dugme menu-only" aria-label="Canlandırmayı durdur"><svg class="durdur" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z" fill="currentColor"/></svg><svg class="oynat" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7.500 4.500v15L19.500 12z" fill="currentColor"/></svg></button>
+  <button type="button" id="btn-hareket" class="hareket-dugme menu-only" aria-label="Canlandırmayı durdur" aria-hidden="true" tabindex="-1"><svg class="durdur" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z" fill="currentColor"/></svg><svg class="oynat" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7.500 4.500v15L19.500 12z" fill="currentColor"/></svg></button>
 </header>
 
 <main id="main">
@@ -2042,7 +2043,7 @@
       <p class="intro-title" id="intro-title" aria-hidden="true"></p>
       <p id="intro-about" class="intro-about"></p>
       <p id="intro-settings" class="note intro-settings"></p>
-      <p class="panel-actions"><button type="button" id="intro-start" class="primary"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>Oyunu başlat</button><button type="button" id="intro-bulmaca" class="bulmaca-ac" aria-describedby="intro-bulmaca-not" hidden><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.2 3.2a2.3 2.3 0 0 1 4.6 0v1.6h3.7c.8 0 1.4.6 1.4 1.4v3.7h-1.4a2.3 2.3 0 0 0 0 4.6h1.4v3.7c0 .8-.6 1.4-1.4 1.4h-3.7v-1.4a2.3 2.3 0 0 0-4.6 0v1.4H5.5c-.8 0-1.4-.6-1.4-1.4v-3.7h1.4a2.3 2.3 0 0 0 0-4.6H4.1V6.2c0-.8.6-1.4 1.4-1.4h3.7z" fill="currentColor"/></svg></span>Bulmaca çöz</button><button type="button" id="intro-ders" class="bulmaca-ac" hidden><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 1.5 8.5 12 14l8.5-4.45V16h2V8.5zM5.5 12.6v3.9c0 1.9 2.9 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.9L12 16z" fill="currentColor"/></svg></span>Öğrenelim</button></p>
+      <p class="panel-actions"><button type="button" id="intro-bulmaca" class="bulmaca-ac" aria-describedby="intro-bulmaca-not" hidden><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.2 3.2a2.3 2.3 0 0 1 4.6 0v1.6h3.7c.8 0 1.4.6 1.4 1.4v3.7h-1.4a2.3 2.3 0 0 0 0 4.6h1.4v3.7c0 .8-.6 1.4-1.4 1.4h-3.7v-1.4a2.3 2.3 0 0 0-4.6 0v1.4H5.5c-.8 0-1.4-.6-1.4-1.4v-3.7h1.4a2.3 2.3 0 0 0 0-4.6H4.1V6.2c0-.8.6-1.4 1.4-1.4h3.7z" fill="currentColor"/></svg></span><span class="ad">Bulmaca çöz</span></button><button type="button" id="intro-ders" class="bulmaca-ac" hidden><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 1.5 8.5 12 14l8.5-4.45V16h2V8.5zM5.5 12.6v3.9c0 1.9 2.9 3.5 6.5 3.5s6.5-1.6 6.5-3.5v-3.9L12 16z" fill="currentColor"/></svg></span><span class="ad">Öğrenelim</span></button><button type="button" id="intro-start" class="primary"><span class="bi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>Oyunu başlat</button></p>
       <p id="intro-bulmaca-not" class="note intro-bulmaca-not" hidden></p>
     </div>
   </div>
@@ -2059,7 +2060,7 @@
         <h3 id="ders-ust" class="bulmaca-ust" tabindex="-1"><span id="ders-baslik">Öğrenelim</span> <span id="ders-sayac" class="seviye s1"></span></h3>
         <p id="ders-metin" class="bulmaca-gorev"></p>
         <p id="ders-durum" class="bulmaca-durum" hidden></p>
-        <p class="side-actions bulmaca-dugmeler" id="ders-bitis" hidden><button type="button" id="ders-oyna">Oyunu başlat</button><button type="button" id="ders-bulmaca">Bulmaca çöz</button></p>
+        <p class="side-actions bulmaca-dugmeler" id="ders-bitis" hidden><button type="button" id="ders-bulmaca">Bulmaca çöz</button><button type="button" id="ders-oyna">Oyunu başlat</button></p>
         <p class="side-actions bulmaca-dugmeler"><button type="button" id="ders-tekrar">Yönergeyi tekrar oku</button><button type="button" id="ders-geri">Bölümü baştan başlat</button><button type="button" id="ders-atla">Adımı atla</button><button type="button" id="ders-cik">Dersten çık</button></p>
       </section>
       <section id="bulmaca-kutu" class="side-card bulmaca-kutu" aria-labelledby="bulmaca-ust" hidden>
@@ -4160,9 +4161,8 @@ var Shell = (function () {
       // Alt satırda bilgisayarın seviyesi (oyun başında, ilk hamleden önce tıklanınca değişir) ve "Değiştir" işareti.
       // Bu satırdaki seviye düğmesi okunur ve odaklanır; ad ve taş sayısı ekran okuyucudan gizli kalır.
       if (playerEls.length) {
-        var pi = d.querySelector('.pinfo'); pi.removeAttribute('aria-hidden');
-        pi.querySelector('.pname').setAttribute('aria-hidden', 'true'); pi.querySelector('.pstat').setAttribute('aria-hidden', 'true');
-        pi.insertAdjacentHTML('beforeend', '<span class="p-alt"><button type="button" class="pseviye-btn seviye" hidden><span class="pseviye-yazi"></span><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><span class="seviye pseviye-sabit" aria-hidden="true" hidden></span><span class="rd-isaret" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span></span>');
+        // Rozet satırı kartın tam genişliğinde, adın altında: dar kartta rozetler sıkışmaz, sığmazsa alt satıra geçer
+        d.querySelector('.rakip-degis').insertAdjacentHTML('beforebegin', '<span class="p-alt"><button type="button" class="pseviye-btn seviye" hidden><span class="pseviye-yazi"></span><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><span class="seviye pseviye-sabit" aria-hidden="true" hidden></span><span class="rd-isaret" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span></span>');
       }
       box.appendChild(d); playerEls.push(d);
     });
@@ -4503,7 +4503,7 @@ var Shell = (function () {
     $('ders-bitis').hidden = !ders.bitti;
     $('ders-geri').hidden = ders.bitti || !dersAdimi() || dersAdimi().kur !== undefined; // bölümün ilk adımında baştan başlatacak bir şey yok
     $('ders-atla').hidden = !!ders.bitti;
-    $('ders-bulmaca').hidden = !bulmacaVar(cur.id);
+    $('ders-bulmaca').hidden = !bulmacaVar(cur.id); $('ders-bulmaca').textContent = cur.title + ' bulmacaları';
   }
   function dersDurum(t, tur) { var e = $('ders-durum'); e.textContent = t; e.hidden = !t; e.setAttribute('data-tur', tur || 'ipucu'); if (t) vurgula(e); } // yalnız göz için; ekran okuyucu duyurudan duyar
   function dersOzet() { return ders.bitti ? 'Öğrenelim: ders bitti.' : 'Öğrenelim, adım ' + (ders.i + 1) + ' / ' + ders.d.adimlar.length + '.'; }
@@ -4873,6 +4873,7 @@ var Shell = (function () {
     updateIntro();
     bulmacaGiris();
     $('intro-ders').hidden = !dersVar(cur.id);
+    $('intro-bulmaca').querySelector('.ad').textContent = cur.title + ' bulmacaları'; $('intro-ders').querySelector('.ad').textContent = cur.title + ' öğrenelim';
     $('intro-view').hidden = false;
   }
   document.querySelectorAll('input[name=mode]').forEach(function (r) {

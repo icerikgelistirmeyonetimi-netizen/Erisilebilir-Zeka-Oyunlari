@@ -8,7 +8,7 @@ const OYNA=iyi=>`(()=>{const c=Shell.cur,s=c.bulmacaDurum(),U=Bulmaca.UY[c.id],z
 try{await p.viewport(1366,768,false);
 for(const id of ['mangala','dama','reversi','dokuztas']){await p.goto('');await p.eval(`localStorage.clear();localStorage.setItem('zo-hareket','0')`);await p.goto(id);await sleep(500);
  const g=JSON.parse(await p.eval(`JSON.stringify({gorunur:!document.getElementById('intro-bulmaca').hidden,ad:document.getElementById('intro-bulmaca').textContent.trim(),not:document.getElementById('intro-bulmaca-not').textContent})`));
- yaz(id,'| giriş düğmesi:',g.gorunur,'"'+g.ad+'" |',g.not);kontrol(g.gorunur&&g.ad==='Bulmaca çöz','giriş düğmesi');
+ yaz(id,'| giriş düğmesi:',g.gorunur,'"'+g.ad+'" |',g.not);kontrol(g.gorunur&&/^.+ bulmacaları$/.test(g.ad),'giriş düğmesi'); // düğme oyuna özgü: "Mangala bulmacaları"
  await p.eval(`document.getElementById('intro-bulmaca').click()`);await sleep(900);let d=JSON.parse(await p.eval(DURUM));yaz('  açıldı:',d.baslik,'|',d.gorev,'|',d.kalan,'| odak:',d.odak,'\n  duyuru:',d.son.slice(0,200));kontrol(d.kutu&&/Bulmaca \d+/.test(d.baslik),'kutu');
  // ipucu iki aşama
  await p.eval(`document.getElementById('bulmaca-ipucu').click()`);await sleep(250);const i1=JSON.parse(await p.eval(DURUM)).durum;await p.eval(`document.getElementById('bulmaca-ipucu').click()`);await sleep(250);const i2=JSON.parse(await p.eval(DURUM)).durum;yaz('  ipucu 1:',i1,'\n  ipucu 2:',i2);kontrol(i1&&i2&&i1!==i2,'ipucu');
@@ -19,7 +19,7 @@ for(const id of ['mangala','dama','reversi','dokuztas']){await p.goto('');await 
  const ilk=d.baslik; await p.eval(`document.getElementById('end-new').click()`);await sleep(900);d=JSON.parse(await p.eval(DURUM));yaz('  sonraki:',d.baslik,'| odak',d.odak);kontrol(d.baslik!==ilk&&!d.pencere,'sonraki bulmaca');
  // yanlış hamle
  const r=await p.eval(OYNA(false));await sleep(400);await p.eval(BEK);await sleep(300);d=JSON.parse(await p.eval(DURUM));yaz('  yanlış hamle:',r,'|',d.durum,'|',d.kalan,'\n  duyuru:',d.son.slice(-160));
- if(r==='oynandı'){const adimSayisi=await p.eval(`Shell.bulmaca.n`);kontrol(adimSayisi===1||!/Olmadı/.test(d.durum),'yanlış hamleden hemen sonra bitti'); // 1 adımlık bulmacada tek adım yanlışsa doğal olarak biter
+ if(r==='oynandı'){const adimSayisi=await p.eval(`Shell.bulmaca.n`);kontrol(adimSayisi===1||!/Olmadı/.test(d.durum)||/Oyunu bilgisayar kazandı|berabere/.test(d.durum),'yanlış hamleden hemen sonra bitti'); // 1 adımlık bulmacada ya da oyun bittiyse doğal olarak biter
   // Kalan adımlar oynanır (ilk geçerli hamle); adımlar bitince "Olmadı" ve ilk yanlış hamlenin adımı söylenmeli
   for(let a=0;a<14;a++){d=JSON.parse(await p.eval(DURUM));if(/Olmadı/.test(d.durum)||d.pencere)break;await p.eval(OYNA(2));await sleep(300);await p.eval(BEK);await sleep(300);}
   d=JSON.parse(await p.eval(DURUM));yaz('  adımlar bitince:',d.durum,'|',d.kalan);kontrol(/Olmadı/.test(d.durum)&&/İlk yanlış hamlen 1\. adımdaydı/.test(d.durum),'adımlar bitince olmadı denmedi');const r2=await p.eval(OYNA(2));d=JSON.parse(await p.eval(DURUM));yaz('  kilit:',r2,'|',d.say);kontrol(r2!=='oynandı','tahta kilitlenmedi');

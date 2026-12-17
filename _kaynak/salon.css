@@ -530,7 +530,7 @@
   html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="cozuldu"]:not([hidden])) { border-left-color: #a6f0a4; }
   html.dark .bulmaca-kutu:has(.bulmaca-durum[data-tur="olmadi"]:not([hidden])) { border-left-color: #ff9c8a; }
   /* Kalan adım: küçük bir rozet; sayı değişince parlar */
-  .bulmaca-kalan { display: inline-block; margin: .35rem 0 0; padding: .12rem .7rem .16rem; border-radius: 999px; border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); }
+  .bulmaca-kalan { display: inline-block; max-width: 100%; margin: .35rem 0 0; padding: .12rem .7rem .16rem; border-radius: .8rem; border: 2px solid var(--info-line); background-color: var(--info-bg); color: var(--info-text); }
   html.hc .bulmaca-kalan { background-color: #000000; color: #ffffff; border-color: #ffffff; }
   @media (prefers-reduced-motion: no-preference) {
     html:not(.hareketsiz) .vurgu { animation: zo-vurgu .9s ease-out 2; }
@@ -571,6 +571,7 @@
 
   /* Alt satır: seviye (oyun başında düğme) ve "Değiştir" işareti. Satır kartı kaplayan düğmenin üstündedir; yalnız seviye düğmesi tıklanır, gerisi alttaki düğmeye geçer. */
   .p-alt { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .32rem; pointer-events: none; }
+  .player:has(> .p-alt) { flex-wrap: wrap; } .player > .p-alt { flex: 1 0 100%; min-width: 0; margin-top: .45rem; } .p-alt > * { flex-shrink: 0; max-width: 100%; }
   /* Üç rozet aynı boyda; seviye düğmesi dokunma hedefi en az 24 piksel */
   .p-alt .seviye, .p-alt .pseviye-btn.seviye, .p-alt .rd-isaret { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 1.62rem; margin: 0; padding: 0 .6rem; font-size: .84rem; line-height: 1.2; border-width: 2px; min-width: 0; }
   .p-alt .pseviye-btn { pointer-events: auto; display: inline-flex; align-items: center; gap: .2rem; margin: 0; font-family: inherit; font-weight: 800; cursor: pointer; box-shadow: none; }

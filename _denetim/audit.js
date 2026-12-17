@@ -44,7 +44,19 @@ function parseColor(c) { const m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return nu
 const over = (f, a, br, bg, bb) => ({ r: f.r * a + br * (1 - a), g: f.g * a + bg * (1 - a), b: f.b * a + bb * (1 - a) });
 
 let FORCED = false;
-async function measure(page, label, res, inject) {
+async function measure(page, label, res, inject, tekrar) {
+  // Ekranda iyi çizildiği hâlde hesapta düşük çıkan yazı (iki görüntü arasında bir şey kaydıysa) bir kez yeniden ölçülür; gerçek hata ikinci ölçümde de çıkar
+  const once = { fail: res.fail.length, note: res.note.length, worst: res.worst.length, noInk: res.noInk.length, count: JSON.stringify(res.count), target: JSON.stringify(res.target), small: JSON.stringify(res.small) };
+  const sonuc = await olc(page, label, res, inject);
+  const supheli = res.fail.slice(once.fail).some((f) => { const m = / YAZI ([\d.]+) < ([\d.]+) .*çizilen en iyi ([\d.]+)\)/.exec(f); return m && +m[3] >= +m[2]; });
+  if (supheli && !tekrar) {
+    res.fail.length = once.fail; res.note.length = once.note; res.worst.length = once.worst; res.noInk.length = once.noInk;
+    res.count = JSON.parse(once.count); res.target = JSON.parse(once.target); res.small = JSON.parse(once.small);
+    await sleep(600); return measure(page, label, res, inject, true);
+  }
+  return sonuc;
+}
+async function olc(page, label, res, inject) {
   if (inject) { await page.eval(inject); }
   await sleep(180);
   const d = await page.eval(COLLECT);

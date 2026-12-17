@@ -65,7 +65,7 @@ kes('    <div class="hero-band menu-only">', '</header>', '''    <div class="her
     <img class="hero-img" id="hero-img" alt="" decoding="async">
     <canvas id="hero-3b"></canvas>
   </div>
-  <button type="button" id="btn-hareket" class="hareket-dugme menu-only" aria-label="Canlandırmayı durdur"><svg class="durdur" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z" fill="currentColor"/></svg><svg class="oynat" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7.500 4.500v15L19.500 12z" fill="currentColor"/></svg></button>
+  <button type="button" id="btn-hareket" class="hareket-dugme menu-only" aria-label="Canlandırmayı durdur" aria-hidden="true" tabindex="-1"><svg class="durdur" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z" fill="currentColor"/></svg><svg class="oynat" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7.500 4.500v15L19.500 12z" fill="currentColor"/></svg></button>
 ''')
 d('''            <option value="auto">Cihazın ayarına uy</option>
             <option value="light">Açık renkler</option>
@@ -428,7 +428,7 @@ d('''    <div class="side">\n      <section id="bulmaca-kutu"''', '''    <div cl
         <h3 id="ders-ust" class="bulmaca-ust" tabindex="-1"><span id="ders-baslik">Öğrenelim</span> <span id="ders-sayac" class="seviye s1"></span></h3>
         <p id="ders-metin" class="bulmaca-gorev"></p>
         <p id="ders-durum" class="bulmaca-durum" hidden></p>
-        <p class="side-actions bulmaca-dugmeler" id="ders-bitis" hidden><button type="button" id="ders-oyna">Oyunu başlat</button><button type="button" id="ders-bulmaca">Bulmaca çöz</button></p>
+        <p class="side-actions bulmaca-dugmeler" id="ders-bitis" hidden><button type="button" id="ders-bulmaca">Bulmaca çöz</button><button type="button" id="ders-oyna">Oyunu başlat</button></p>
         <p class="side-actions bulmaca-dugmeler"><button type="button" id="ders-tekrar">Yönergeyi tekrar oku</button><button type="button" id="ders-geri">Bölümü baştan başlat</button><button type="button" id="ders-atla">Adımı atla</button><button type="button" id="ders-cik">Dersten çık</button></p>
       </section>
       <section id="bulmaca-kutu"''')
@@ -521,9 +521,8 @@ d("""      d.innerHTML = '<span class="avatar"></span><span class="pinfo"><span 
       // Alt satırda bilgisayarın seviyesi (oyun başında, ilk hamleden önce tıklanınca değişir) ve "Değiştir" işareti.
       // Bu satırdaki seviye düğmesi okunur ve odaklanır; ad ve taş sayısı ekran okuyucudan gizli kalır.
       if (playerEls.length) {
-        var pi = d.querySelector('.pinfo'); pi.removeAttribute('aria-hidden');
-        pi.querySelector('.pname').setAttribute('aria-hidden', 'true'); pi.querySelector('.pstat').setAttribute('aria-hidden', 'true');
-        pi.insertAdjacentHTML('beforeend', '<span class="p-alt"><button type="button" class="pseviye-btn seviye" hidden><span class="pseviye-yazi"></span><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><span class="seviye pseviye-sabit" aria-hidden="true" hidden></span><span class="rd-isaret" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span></span>');
+        // Rozet satırı kartın tam genişliğinde, adın altında: dar kartta rozetler sıkışmaz, sığmazsa alt satıra geçer
+        d.querySelector('.rakip-degis').insertAdjacentHTML('beforebegin', '<span class="p-alt"><button type="button" class="pseviye-btn seviye" hidden><span class="pseviye-yazi"></span><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5M7 14l5 5 5-5"/></svg></button><span class="seviye pseviye-sabit" aria-hidden="true" hidden></span><span class="rd-isaret" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>Değiştir</span></span>');
       }""")
 d("""    if (window.zoYuz) window.zoYuz.guncelle(playerEls, { ai: ai, sira: t, mesgul: busy, bitti: over });""",
   """    var rb = playerEls[1] && playerEls[1].querySelector('.rakip-degis');
@@ -556,6 +555,15 @@ d("  function startNewAndFocus() {\n", """  // Robot kartındaki Değiştir dü�
   $('players').addEventListener('click', function (e) { if (e.target.closest('.pseviye-btn')) { zorlukDegistir(); return; } if (e.target.closest('.rakip-degis')) rakipDegistir(); });
   function startNewAndFocus() {
 """)
+
+# ---------- Giriş paneli düğmeleri (kullanıcı isteği, 2026-12-17) ----------
+# Bulmaca ayrı bir oyun gibi düşünülür: düğmeler oyuna özgü adlanır ("Mangala bulmacaları", "Mangala öğrenelim"); "Oyunu başlat" en altta.
+i = t.index('<button type="button" id="intro-start"'); j = t.index('</button>', i) + len('</button>')
+bas_dugme = t[i:j]; t = t[:i] + t[j:]
+k2 = t.index('</p>', i); t = t[:k2] + bas_dugme + t[k2:]
+d('</span>Bulmaca çöz</button><button type="button" id="intro-ders"', '</span><span class="ad">Bulmaca çöz</span></button><button type="button" id="intro-ders"')
+d('</span>Öğrenelim</button><button type="button" id="intro-start"', '</span><span class="ad">Öğrenelim</span></button><button type="button" id="intro-start"')
+d("    $('intro-ders').hidden = !dersVar(cur.id);\n", "    $('intro-ders').hidden = !dersVar(cur.id);\n    $('intro-bulmaca').querySelector('.ad').textContent = cur.title + ' bulmacaları'; $('intro-ders').querySelector('.ad').textContent = cur.title + ' öğrenelim';\n")
 
 # ---------- 3B katman ----------
 js = paket('giris.js', 'Salon3B').replace('</script', '<\\/script')
