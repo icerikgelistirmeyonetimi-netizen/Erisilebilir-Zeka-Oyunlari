@@ -7,7 +7,7 @@ _denetim/c-*.json
 _denetim/m-*.json
 _denetim/dene-*.json
 _denetim/*.json.log
-_denetim/toplu.txt
+_denetim/toplu*.txt
 _denetim/*.png
 
 # Codex ve üretim kayıtları: bilgisayardaki yolları ve oturum bilgilerini içerir
